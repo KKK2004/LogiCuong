@@ -1,0 +1,197 @@
+"""Quét tin thực tập logistics từ các trang tuyển dụng công khai và cập nhật data/jobs.json.
+
+Chạy tự động bằng GitHub Actions (.github/workflows/update.yml), hoặc chạy tay:
+    pip install requests beautifulsoup4
+    python scraper/scrape.py
+
+Mỗi nguồn chạy độc lập: một trang lỗi hay đổi giao diện thì các nguồn khác vẫn chạy.
+"""
+import json
+import re
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from urllib.parse import urljoin
+
+import requests
+from bs4 import BeautifulSoup
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data" / "jobs.json"
+VN = timezone(timedelta(hours=7))
+NOW = datetime.now(VN)
+
+# ---- Cấu hình nguồn -------------------------------------------------------
+# need_kw=True: chỉ lấy tin có từ khoá logistics trong tên (dùng cho trang danh sách chung).
+SOURCES = [
+    {"name": "TopCV", "url": "https://www.topcv.vn/tim-viec-lam-thuc-tap-sinh-kcr711", "pages": 3,
+     "page_param": "page", "link": r"topcv\.vn/viec-lam/[^/]+/\d+\.html", "need_kw": False},
+    {"name": "CareerViet", "url": "https://careerviet.vn/viec-lam/logistics-ke1-vi.html", "pages": 1,
+     "link": r"careerviet\.vn/vi/tim-viec-lam/[^/]+\.[0-9A-Fa-f]+\.html", "need_kw": True},
+    {"name": "CareerViet", "url": "https://careerviet.vn/viec-lam/xuat-nhap-khau-c18e1-vi.html", "pages": 1,
+     "link": r"careerviet\.vn/vi/tim-viec-lam/[^/]+\.[0-9A-Fa-f]+\.html", "need_kw": True},
+    {"name": "Joboko", "url": "https://vn.joboko.com/tim-viec-lam-thuc-tap-sinh-logistics", "pages": 1,
+     "link": r"joboko\.com/viec-lam-[^\"'?#]+-xvi\d+", "need_kw": True},
+    {"name": "Joboko", "url": "https://vn.joboko.com/tim-viec-lam-thuc-tap-sinh-xuat-nhap-khau", "pages": 1,
+     "link": r"joboko\.com/viec-lam-[^\"'?#]+-xvi\d+", "need_kw": True},
+]
+
+INTERN = re.compile(r"thực tập|thuc tap|intern|\btts\b|học việc|trainee", re.I)
+LOGI = re.compile(
+    r"logistic|xuất nhập khẩu|xnk|chứng từ|hải quan|forward|giao nhận|freight|kho|warehouse|"
+    r"mua hàng|thu mua|purchas|procure|cung ứng|supply|chuỗi|vận tải|điều phối|vận hành|"
+    r"shipping|order|đơn hàng|import|export|ngoại thương|kinh doanh quốc tế|merchandis", re.I)
+
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                  "Chrome/126.0 Safari/537.36",
+    "Accept-Language": "vi-VN,vi;q=0.9,en;q=0.8",
+}
+
+KEEP_EXPIRED_DAYS = 7      # giữ tin hết hạn thêm bao nhiêu ngày rồi mới gỡ
+AUTO_UNSEEN_DAYS = 21      # tin quét tự động không còn thấy trên nguồn sau bao nhiêu ngày thì gỡ
+NO_DEADLINE_MAX_DAYS = 45  # tin không có hạn nộp, quá bao nhiêu ngày kể từ lúc thêm thì gỡ
+
+
+def clean(s):
+    return re.sub(r"\s+", " ", s or "").strip()
+
+
+def pick(box, *hints):
+    for h in hints:
+        el = box.select_one(f'[class*="{h}"]')
+        if el:
+            t = clean(el.get_text(" "))
+            if t:
+                return t
+    return ""
+
+
+def find_deadline(text):
+    m = re.search(r"(?:hạn nộp|hạn|deadline)[^0-9]{0,15}(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})", text, re.I)
+    if not m:
+        return ""
+    d, mth, y = map(int, m.groups())
+    try:
+        return datetime(y, mth, d).strftime("%Y-%m-%d")
+    except ValueError:
+        return ""
+
+
+def posted_note(text):
+    m = re.search(r"(đăng|cập nhật)[:\s]*((\d+\s*(giờ|ngày|tuần|tháng)\s*trước)|\d{1,2}[-/]\d{1,2}[-/]\d{4})", text, re.I)
+    return clean(m.group(0)).capitalize() if m else ""
+
+
+def scrape(src):
+    found = {}
+    pat = re.compile(src["link"])
+    for p in range(1, src.get("pages", 1) + 1):
+        url = src["url"]
+        if p > 1 and src.get("page_param"):
+            url += ("&" if "?" in url else "?") + f"{src['page_param']}={p}"
+        r = requests.get(url, headers=HEADERS, timeout=30)
+        r.raise_for_status()
+        soup = BeautifulSoup(r.text, "html.parser")
+        anchors = [a for a in soup.find_all("a", href=True) if pat.search(urljoin(url, a["href"]))]
+        for a in anchors:
+            href = urljoin(url, a["href"]).split("?")[0].split("#")[0]
+            title = clean(a.get("title") or a.get_text(" "))
+            if len(title) < 6 or href in found:
+                continue
+            # khung chứa của 1 tin: đi lên cho tới khi khung chứa nhiều tin khác nhau
+            box = a
+            while box.parent is not None:
+                links = {urljoin(url, x["href"]).split("?")[0] for x in box.parent.find_all("a", href=True)
+                         if pat.search(urljoin(url, x["href"]))}
+                if len(links) > 1:
+                    break
+                box = box.parent
+            text = clean(box.get_text(" "))
+            if not INTERN.search(title):
+                continue
+            if src.get("need_kw") and not LOGI.search(title):
+                continue
+            found[href] = {
+                "title": title,
+                "company": pick(box, "company"),
+                "location": pick(box, "city", "location", "address"),
+                "salary": pick(box, "salary"),
+                "deadline": find_deadline(text),
+                "url": href,
+                "note": posted_note(text),
+                "source": src["name"],
+            }
+        time.sleep(2)
+    return list(found.values())
+
+
+def main():
+    data = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {"jobs": []}
+    jobs = data.get("jobs", data if isinstance(data, list) else [])
+    by_url = {j.get("url"): j for j in jobs if j.get("url")}
+    by_name = {(j.get("title", "") + "|" + j.get("company", "")).lower(): j for j in jobs}
+    today = NOW.strftime("%d/%m/%Y")
+    added = updated = 0
+    report = []
+
+    for src in SOURCES:
+        try:
+            items = scrape(src)
+            report.append(f"{src['name']}: {len(items)} tin ({src['url']})")
+        except Exception as e:  # nguồn lỗi thì bỏ qua, nguồn khác vẫn chạy
+            report.append(f"{src['name']}: LỖI {e.__class__.__name__}: {e}")
+            continue
+        for it in items:
+            old = by_url.get(it["url"]) or by_name.get((it["title"] + "|" + it["company"]).lower())
+            if old:
+                for k in ("company", "location", "salary", "deadline"):
+                    if it[k] and not old.get(k):
+                        old[k] = it[k]
+                if old.get("auto"):
+                    old["lastSeen"] = NOW.isoformat(timespec="seconds")
+                old["checked"] = today
+                updated += 1
+            else:
+                slug = re.sub(r"[^a-z0-9]+", "-", it["url"].lower().split("//")[-1])[-60:].strip("-")
+                it.update({"id": "auto-" + slug, "added": NOW.isoformat(timespec="seconds"),
+                           "lastSeen": NOW.isoformat(timespec="seconds"), "checked": today, "auto": True})
+                jobs.append(it)
+                by_url[it["url"]] = it
+                by_name[(it["title"] + "|" + it["company"]).lower()] = it
+                added += 1
+
+    # dọn tin cũ
+    def keep(j):
+        d = j.get("deadline") or ""
+        if d:
+            try:
+                if datetime.strptime(d, "%Y-%m-%d").replace(tzinfo=VN) < NOW - timedelta(days=KEEP_EXPIRED_DAYS):
+                    return False
+            except ValueError:
+                pass
+        if j.get("auto") and j.get("lastSeen"):
+            if datetime.fromisoformat(j["lastSeen"]) < NOW - timedelta(days=AUTO_UNSEEN_DAYS):
+                return False
+        if not d and j.get("added"):
+            try:
+                a = datetime.fromisoformat(j["added"].replace("Z", "+00:00"))
+                if a < NOW - timedelta(days=NO_DEADLINE_MAX_DAYS):
+                    return False
+            except ValueError:
+                pass
+        return True
+
+    before = len(jobs)
+    jobs = [j for j in jobs if keep(j)]
+    removed = before - len(jobs)
+
+    DATA.write_text(json.dumps({"updated": NOW.isoformat(timespec="seconds"), "jobs": jobs},
+                               ensure_ascii=False, indent=1), encoding="utf-8")
+    print("\n".join(report))
+    print(f"Thêm {added}, cập nhật {updated}, gỡ {removed}, tổng {len(jobs)} tin.")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
