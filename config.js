@@ -12,5 +12,5 @@ window.CONFIG = {
   SITE_TITLE: "LogiCuong",
 
   // Tự tải lại dữ liệu mỗi bao nhiêu phút khi trang đang mở
-  REFRESH_MINUTES: 5
+  REFRESH_MINUTES: 1
 };
