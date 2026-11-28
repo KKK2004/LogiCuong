@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LogiCuong – Bảng tin thực tập Logistics</title>
-<meta name="description" content="Tin tuyển thực tập logistics, xuất nhập khẩu, kho vận, mua hàng, chuỗi cung ứng tại Việt Nam — cập nhật liên tục.">
+<title>LogiCuong – Thực tập, việc làm & thạc sĩ Logistics</title>
+<meta name="description" content="Thực tập, việc làm không cần kinh nghiệm và chương trình thạc sĩ ngành logistics, xuất nhập khẩu, chuỗi cung ứng — cập nhật liên tục.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -36,6 +36,11 @@ h1{font-size:clamp(32px,5vw,48px)}h2{font-size:26px;margin-bottom:10px}
 input,select,button{font:inherit;font-size:16px;color:var(--ink)}
 input,select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
 :focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--line);margin:0 0 16px;overflow-x:auto}
+.tab{flex:none;min-height:48px;padding:8px 16px;border:0;background:none;border-bottom:4px solid transparent;margin-bottom:-2px;font-weight:600;cursor:pointer;color:var(--mut)}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--yel)}
+.tab b{font-weight:500;font-size:13px;margin-left:6px;color:var(--mut)}
+.tag.t-master{background:#e8f0ff;color:#0b3a8a;border-color:#c9dafc}.tag.t-fresher{background:#e7f7ee;color:#11603a;border-color:#c3ead3}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px}
 .chip[aria-pressed=true]{background:var(--sea);color:var(--bg);border-color:var(--sea)}
@@ -66,7 +71,7 @@ footer{font-size:13px;color:var(--mut)}
 <header class="band top"><div class="wrap">
   <div class="live"><span class="dot" id="dot"></span><span id="liveTxt">Đang tải tin…</span></div>
   <h1 style="margin-top:10px" id="siteTitle">LogiCuong</h1>
-  <p>Bảng tin thực tập Logistics: kho vận, xuất nhập khẩu, forwarding, mua hàng, chuỗi cung ứng — gom từ TopCV, CareerViet, LinkedIn, nhóm Facebook và tin mọi người gửi, xếp theo hạn nộp. Trang tự làm mới vài phút một lần.</p>
+  <p>Thực tập, việc làm không cần kinh nghiệm và chương trình thạc sĩ (trong và ngoài nước) ngành Logistics: kho vận, xuất nhập khẩu, forwarding, mua hàng, chuỗi cung ứng. Gom từ CareerViet, Joboko, LinkedIn, nhóm Facebook và tin mọi người gửi, xếp theo hạn nộp. Trang tự làm mới liên tục.</p>
   <div class="stats">
     <div class="stat"><div class="big" id="sOpen">–</div><span>đang mở</span></div>
     <div class="stat"><div class="big" id="sUrg">–</div><span>hết hạn trong 7 ngày</span></div>
@@ -82,6 +87,7 @@ footer{font-size:13px;color:var(--mut)}
 </div></section>
 
 <main class="band"><div class="wrap">
+  <div class="tabs" id="tabs" role="tablist"></div>
   <div class="ctl">
     <input id="q" type="search" placeholder="Tìm vị trí, công ty, từ khoá…" aria-label="Tìm kiếm">
     <select id="loc" aria-label="Khu vực"><option value="">Mọi khu vực</option></select>
@@ -97,8 +103,8 @@ footer{font-size:13px;color:var(--mut)}
 
 <section class="band" style="background:var(--card)"><div class="wrap grid2">
   <div>
-    <h2>Gửi tin thực tập bạn biết</h2>
-    <p style="margin:0 0 12px;color:var(--mut)">Thấy tin hay trên Facebook, Zalo hay trang công ty? Gửi qua form — tin sẽ hiện trên trang này sau vài phút cho mọi người cùng thấy.</p>
+    <h2>Gửi tin bạn biết</h2>
+    <p style="margin:0 0 12px;color:var(--mut)">Thấy tin thực tập, việc làm cho người mới hay chương trình thạc sĩ hay? Gửi qua form — tin sẽ hiện trên trang này sau vài phút cho mọi người cùng thấy.</p>
     <div id="formBox"></div>
     <h2 style="margin-top:26px;font-size:22px">Nhóm Facebook tuyển dụng logistics</h2>
     <div class="links">
@@ -111,12 +117,12 @@ footer{font-size:13px;color:var(--mut)}
   </div>
   <div>
     <h2>Tìm tin mới ngay bây giờ</h2>
-    <p style="margin:0;color:var(--mut)">Kết quả chỉ trong 7 ngày gần nhất, theo mảng bạn chọn ở bộ lọc phía trên.</p>
+    <p style="margin:0;color:var(--mut)">Kết quả chỉ trong 7 ngày gần nhất, theo nhóm tin và mảng bạn chọn phía trên.</p>
     <div class="links" id="links"></div>
   </div>
 </div></section>
 
-<footer class="band"><div class="wrap">Tin được tổng hợp tự động từ các trang tuyển dụng công khai và do mọi người gửi. Luôn mở tin gốc để kiểm tra hạn nộp và thông tin công ty trước khi ứng tuyển. Trạng thái “theo dõi” chỉ lưu trên trình duyệt của bạn.</div></footer>
+<footer class="band"><div class="wrap">Tin và chương trình học được tổng hợp tự động từ các trang tuyển dụng công khai và do mọi người gửi. Luôn mở tin gốc để kiểm tra hạn nộp và thông tin công ty trước khi ứng tuyển. Trạng thái “theo dõi” chỉ lưu trên trình duyệt của bạn.</div></footer>
 
 <script>
 {
@@ -128,8 +134,10 @@ const AREAS=[
  {k:'mua',n:'Mua hàng',w:['mua hàng','thu mua','purchasing','procurement','cung ứng']},
  {k:'scm',n:'Chuỗi cung ứng',w:['supply chain','chuỗi cung ứng','planning','kế hoạch','demand','đơn hàng','order']},
  {k:'vt',n:'Vận tải & điều phối',w:['vận tải','điều phối','transport','customer service','cs)','delivery','air','e-commerce','ecom','trucking','operation']}];
+const TYPES=[{k:'all',n:'Tất cả'},{k:'intern',n:'Thực tập'},{k:'fresher',n:'Việc làm không cần kinh nghiệm'},{k:'master',n:'Thạc sĩ'}];
+const typeOf=j=>['intern','fresher','master'].includes(j.type)?j.type:'intern';
 const STATUS=[['','Chưa theo dõi'],['like','Quan tâm'],['sent','Đã nộp'],['iv','Phỏng vấn'],['pass','Đậu'],['skip','Bỏ qua']];
-const S={base:[],extra:[],jobs:[],track:{},q:'',area:'',loc:'',st:'open',sort:'deadline',updated:null};
+const S={base:[],extra:[],jobs:[],track:{},type:'all',q:'',area:'',loc:'',st:'open',sort:'deadline',updated:null};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>/^https:\/\//i.test(String(u||'').trim())?String(u).trim():'';
@@ -147,15 +155,16 @@ const saveTrack=()=>{try{localStorage.setItem('ttl-track',JSON.stringify(S.track
 
 // CSV (Google Sheet / Google Form responses)
 function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows}
-const KEYS={title:['vị trí','vi tri','title','tên vị trí','position'],company:['công ty','cong ty','company'],location:['khu vực','khu vuc','địa điểm','location','tỉnh/thành'],salary:['lương','trợ cấp','luong','salary','lương/trợ cấp'],deadline:['hạn nộp','han nop','deadline'],url:['link','link tin','url'],note:['ghi chú','ghi chu','mô tả','note'],added:['dấu thời gian','timestamp','thời gian']};
+const KEYS={title:['vị trí','vi tri','title','tên vị trí','position'],company:['công ty','cong ty','company'],location:['khu vực','khu vuc','địa điểm','location','tỉnh/thành'],salary:['lương','trợ cấp','luong','salary','lương/trợ cấp'],deadline:['hạn nộp','han nop','deadline'],url:['link','link tin','url'],note:['ghi chú','ghi chu','mô tả','note'],added:['dấu thời gian','timestamp','thời gian'],type:['loại tin','loai tin','loại','type']};
 function sheetToJobs(text){const rows=parseCSV(text).filter(r=>r.some(c=>c.trim()));if(rows.length<2)return[];const h=rows[0].map(x=>x.trim().toLowerCase());const idx={};for(const k in KEYS){idx[k]=h.findIndex(x=>KEYS[k].some(w=>x===w||x.startsWith(w)))}
   return rows.slice(1).map((r,i)=>{const g=k=>idx[k]>=0?(r[idx[k]]||'').trim():'';let added=g('added');const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})/.exec(added);added=m?new Date(+m[3],m[2]-1,+m[1],+m[4],+m[5]).toISOString():'';const d=parseD(g('deadline'));
-    return{id:'sheet-'+i,title:g('title'),company:g('company'),location:g('location'),salary:g('salary'),deadline:d?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`:'',url:safeUrl(g('url')),note:g('note'),source:'Mọi người gửi',added}}).filter(j=>j.title)}
+    return{id:'sheet-'+i,title:g('title'),company:g('company'),location:g('location'),salary:g('salary'),deadline:d?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`:'',url:safeUrl(g('url')),note:g('note'),source:'Mọi người gửi',added,type:(t=>/thạc|master|học bổng|scholar/.test(t)?'master':/kinh nghiệm|việc làm|fresher|nhân viên/.test(t)?'fresher':'intern')(g('type').toLowerCase())}}).filter(j=>j.title)}
 
 function merge(){const seen=new Set(),out=[];for(const j of [...S.base,...S.extra]){const k=(j.title+'|'+(j.company||'')+'|'+(j.location||'')).toLowerCase().replace(/\s+/g,' ');if(seen.has(k))continue;seen.add(k);out.push(j)}S.jobs=out}
 
 function filtered(){const q=S.q.toLowerCase();
   let r=S.jobs.filter(j=>{const s=state(j),mine=S.track[j.id];
+    if(S.type!=='all'&&typeOf(j)!==S.type)return false;
     if(S.st==='open'&&s==='exp')return false;if(S.st==='urg'&&s!=='urg')return false;if(S.st==='exp'&&s!=='exp')return false;
     if(S.st==='new'&&!isNew(j))return false;if(S.st==='mine'&&(!mine||mine==='skip'))return false;
     if(S.loc&&!(j.location||'').includes(S.loc))return false;if(S.area&&!areasOf(j).includes(S.area))return false;
@@ -165,6 +174,7 @@ function filtered(){const q=S.q.toLowerCase();
   return r}
 function renderStats(){const st=S.jobs.map(state);$('sOpen').textContent=st.filter(s=>s!=='exp').length;$('sUrg').textContent=st.filter(s=>s==='urg').length;$('sNew').textContent=S.jobs.filter(isNew).length;$('sMine').textContent=Object.values(S.track).filter(v=>v&&v!=='skip').length}
 function renderLocs(){const set=[...new Set(S.jobs.flatMap(j=>String(j.location||'').split(/[,/;]/).map(s=>s.trim()).filter(Boolean)))].sort();const cur=$('loc').value;$('loc').innerHTML='<option value="">Mọi khu vực</option>'+set.map(l=>`<option${l===cur?' selected':''}>${esc(l)}</option>`).join('')}
+function renderTabs(){$('tabs').innerHTML=TYPES.map(t=>{const n=S.jobs.filter(j=>(t.k==='all'||typeOf(j)===t.k)&&state(j)!=='exp').length;return `<button class="tab" role="tab" data-t="${t.k}" aria-selected="${S.type===t.k}">${esc(t.n)}<b>${n}</b></button>`}).join('');$('areas').style.display=S.type==='master'?'none':''}
 function renderAreas(){$('areas').innerHTML=[{k:'',n:'Mọi mảng'},...AREAS].map(a=>`<button class="chip" data-a="${a.k}" aria-pressed="${S.area===a.k}">${esc(a.n)}</button>`).join('')}
 function renderTl(){const N=45,t0=today();let h=`<div class="today" style="left:0"></div>`;for(let i=0;i<=N;i+=7){const d=new Date(+t0+i*DAY);h+=`<div class="tick${i%14?' o':''}" style="left:${i/N*100}%">${i?fmt(d):'Hôm nay'}</div>`}
   const stack={};S.jobs.forEach(j=>{const n=daysLeft(j);if(n===null||n<0||n>N)return;const k=stack[n]=(stack[n]||0)+1;
@@ -174,29 +184,32 @@ function renderList(){const r=filtered(),el=$('list');
   if(!r.length){el.innerHTML='<div class="empty">Không có tin khớp bộ lọc này.</div>';return}
   el.innerHTML=r.map(j=>{const s=state(j),n=daysLeft(j),d=parseD(j.deadline),u=safeUrl(j.url),tr=S.track[j.id]||'';
     const dl=n===null?`<div class="big">?</div><small>chưa rõ hạn</small>`:n<0?`<div class="big">${fmt(d)}</div><small>đã hết hạn</small>`:`<div class="big">${n===0?'Hôm nay':n+' ngày'}</div><small>hạn ${fmt(d)}</small>`;
-    const tags=areasOf(j).map(k=>(AREAS.find(a=>a.k===k)||{n:'Khác'}).n);
+    const tags=typeOf(j)==='master'?[]:areasOf(j).map(k=>(AREAS.find(a=>a.k===k)||{n:'Khác'}).n);
     return `<article class="job ${s}" id="j-${esc(j.id)}" tabindex="-1"><div class="dl">${dl}</div>
-      <div><h3>${esc(j.title)}</h3><div class="meta">${esc(j.company||'Chưa rõ công ty')} · ${esc(j.location||'Chưa rõ nơi')}${j.salary?' · '+esc(j.salary):''}</div>
-      <div class="tags">${isNew(j)?'<span class="tag new">Mới</span>':''}${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${j.source?`<span class="tag">Nguồn: ${esc(j.source)}</span>`:''}</div>
+      <div><h3>${esc(j.title)}</h3><div class="meta">${esc(j.company||(typeOf(j)==='master'?'Chưa rõ trường':'Chưa rõ công ty'))} · ${esc(j.location||'Chưa rõ nơi')}${j.salary?' · '+esc(j.salary):''}</div>
+      <div class="tags">${isNew(j)?'<span class="tag new">Mới</span>':''}${typeOf(j)!=='intern'?`<span class="tag t-${typeOf(j)}">${typeOf(j)==='master'?'Thạc sĩ':'Không cần kinh nghiệm'}</span>`:''}${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${j.source?`<span class="tag">Nguồn: ${esc(j.source)}</span>`:''}</div>
       ${j.note?`<p class="note">${esc(j.note)}</p>`:''}</div>
-      <div class="side">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${isList(j)?'Tìm tin này trên '+esc(j.source||'trang nguồn')+' →':'Mở tin gốc →'}</a>`:''}
+      <div class="side">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${isList(j)?'Xem trên '+esc(j.source||'trang nguồn')+' →':(typeOf(j)==='master'?'Xem chương trình →':'Mở tin gốc →')}</a>`:''}
       <select data-tr="${esc(j.id)}" aria-label="Trạng thái của tôi">${STATUS.map(([v,l])=>`<option value="${v}"${tr===v?' selected':''}>${l}</option>`).join('')}</select></div></article>`}).join('')}
 function renderLinks(){const words=S.area?AREAS.find(a=>a.k===S.area).w.slice(0,4):['logistics','xuất nhập khẩu','supply chain','kho vận','forwarding','mua hàng'];
-  const base=`("thực tập" OR intern OR internship) (${words.map(w=>`"${w}"`).join(' OR ')})`;
+  const pre={intern:'("thực tập" OR intern OR internship)',fresher:'("không yêu cầu kinh nghiệm" OR "không cần kinh nghiệm" OR "mới tốt nghiệp" OR fresher)',master:'("thạc sĩ" OR master OR "học bổng" OR scholarship)',all:'("thực tập" OR intern OR fresher OR "không yêu cầu kinh nghiệm" OR "thạc sĩ")'}[S.type];
+  const kw=S.type==='master'?['logistics','supply chain','chuỗi cung ứng']:words;
+  const base=`${pre} (${kw.map(w=>`"${w}"`).join(' OR ')})`;
   const sites=[['Mọi nguồn',''],['TopCV','site:topcv.vn'],['CareerViet','site:careerviet.vn'],['YBOX','site:ybox.vn'],['VietnamWorks','site:vietnamworks.com'],['Joboko','site:vn.joboko.com'],['Glints','site:glints.com/vn'],['Facebook','site:facebook.com']];
-  $('links').innerHTML=sites.map(([n,s])=>`<a target="_blank" rel="noopener" href="https://www.google.com/search?tbs=qdr:w&q=${encodeURIComponent((s+' '+base).trim())}">${n}</a>`).join('')+`<a target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent((S.area?words[0]:'logistics')+' intern')}&location=Vietnam&f_TPR=r604800">LinkedIn (7 ngày)</a>`}
-function render(){renderStats();renderTl();renderList();renderLinks()}
+  $('links').innerHTML=sites.map(([n,s])=>`<a target="_blank" rel="noopener" href="https://www.google.com/search?tbs=qdr:w&q=${encodeURIComponent((s+' '+base).trim())}">${n}</a>`).join('')+`<a target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent((S.area?words[0]:'logistics')+({fresher:' entry level',master:' graduate program'}[S.type]||' intern'))}&location=Vietnam&f_TPR=r604800">LinkedIn (7 ngày)</a>`}
+function render(){renderTabs();renderStats();renderTl();renderList();renderLinks()}
 
 $('q').addEventListener('input',e=>{S.q=e.target.value;renderList()});
 $('loc').addEventListener('change',e=>{S.loc=e.target.value;renderList()});
 $('st').addEventListener('change',e=>{S.st=e.target.value;renderList()});
 $('sort').addEventListener('change',e=>{S.sort=e.target.value;renderList()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;S.type=b.dataset.t;if(S.type==='master')S.area='';renderTabs();renderAreas();renderList();renderLinks()});
 $('areas').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;S.area=b.dataset.a;renderAreas();renderList();renderLinks()});
-$('tl').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;S.st='all';$('st').value='all';S.q='';$('q').value='';S.area='';S.loc='';$('loc').value='';renderAreas();renderList();const c=document.getElementById('j-'+b.dataset.go);if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.focus({preventScroll:true})}});
+$('tl').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;S.st='all';$('st').value='all';S.q='';$('q').value='';S.area='';S.type='all';S.loc='';$('loc').value='';renderTabs();renderAreas();renderList();const c=document.getElementById('j-'+b.dataset.go);if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.focus({preventScroll:true})}});
 $('list').addEventListener('change',e=>{const s=e.target.closest('[data-tr]');if(!s)return;if(s.value)S.track[s.dataset.tr]=s.value;else delete S.track[s.dataset.tr];saveTrack();renderStats()});
 
 if(C.SITE_TITLE){$('siteTitle').textContent=C.SITE_TITLE;document.title=C.SITE_TITLE+' – Bảng tin thực tập Logistics'}
-$('formBox').innerHTML=safeUrl(C.FORM_URL)?`<a class="btn" href="${esc(safeUrl(C.FORM_URL))}" target="_blank" rel="noopener">Gửi tin thực tập →</a>`:'<div class="empty" style="text-align:left">Form gửi tin chưa được bật. Chủ trang làm theo README, bước 3, để bật.</div>';
+$('formBox').innerHTML=safeUrl(C.FORM_URL)?`<a class="btn" href="${esc(safeUrl(C.FORM_URL))}" target="_blank" rel="noopener">Gửi tin →</a>`:'<div class="empty" style="text-align:left">Form gửi tin chưa được bật. Chủ trang làm theo README, bước 3, để bật.</div>';
 
 async function load(){let ok=false;
   try{const r=await fetch('data/jobs.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const d=await r.json();S.base=Array.isArray(d)?d:(d.jobs||[]);S.updated=d.updated||null;ok=true}}catch(e){}
