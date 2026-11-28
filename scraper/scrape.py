@@ -7,6 +7,9 @@ Chạy tự động bằng GitHub Actions (.github/workflows/update.yml), hoặc
 Mỗi nguồn chạy độc lập: một trang lỗi hay đổi giao diện thì các nguồn khác vẫn chạy.
 """
 import json
+import os
+import hashlib
+from feeds import get_items
 import re
 import sys
 import time
@@ -150,22 +153,49 @@ def scrape(src):
 
 def main():
     data = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {"jobs": []}
-    jobs = data.get("jobs", data if isinstance(data, list) else [])
+    jobs = data if isinstance(data, list) else data.get("jobs", [])
+    cfg = json.loads((ROOT / "scraper/sources.json").read_text(encoding="utf-8"))
+    active = (SOURCES if cfg.get("legacy_enabled") else []) + cfg.get("feeds", [])
+    raw=os.environ.get('GOOGLE_ALERTS_FEEDS','').strip()
+    if raw:
+        try:
+            secret=json.loads(raw)
+            if not isinstance(secret,dict) or not secret: raise ValueError()
+            from urllib.parse import urlparse
+            for name,url in secret.items():
+                if not isinstance(url,str) or not re.fullmatch(r'https://www\.google\.com/alerts/feeds/\d+/\d+',url): raise ValueError()
+            active += [{'kind':'google_alerts','name':'Facebook · '+name,'url':url} for url,name in {url:name for name,url in secret.items()}.items()]
+        except (ValueError,TypeError):
+            sys.exit('GOOGLE_ALERTS_FEEDS không đúng định dạng; kiểm tra Secret.')
+    statuses = []
     by_url = {j.get("url"): j for j in jobs if j.get("url")}
     by_name = {(j.get("title", "") + "|" + j.get("company", "")).lower(): j for j in jobs}
     today = NOW.strftime("%d/%m/%Y")
     added = updated = 0
     report = []
 
-    for src in SOURCES:
+    for src in active:
         try:
-            items = scrape(src)
-            report.append(f"{src['name']}: {len(items)} tin ({src['url']})")
+            if src['kind'] in ('rss','greenhouse','lever','google_alerts'):
+                items = []
+                for it in get_items(src):
+                    if not LOGI.search(it['title']) or (SENIOR.search(it['title']) and not INTERN.search(it['title'])): continue
+                    if src['kind']=='google_alerts':
+                        if not re.search(r'tuyển|hiring|recruit|vacancy|job|intern|thực tập|trainee|fresher|ứng tuyển',it['title']+' '+it['note'],re.I): continue
+                    if INTERN.search(it['title']): it['type']='intern'
+                    elif re.search(r'\bfresher\b|entry.level|không yêu cầu kinh nghiệm|no experience|chưa có kinh nghiệm', it['title']+' '+it['note'], re.I): it['type']='fresher'
+                    else: continue
+                    items.append(it)
+            else:
+                items = scrape(src)
+            statuses.append({'name':src['name'],'status':'ok' if items else 'empty','count':len(items)})
+            report.append(f"{src['name']}: {len(items)} tin")
         except Exception as e:  # nguồn lỗi thì bỏ qua, nguồn khác vẫn chạy
-            report.append(f"{src['name']}: LỖI {e.__class__.__name__}: {e}")
+            statuses.append({"name":src["name"],"status":"error","count":0,"error":e.__class__.__name__})
+            report.append(f"{src['name']}: LỖI {e.__class__.__name__}")
             continue
         for it in items:
-            old = by_url.get(it["url"]) or by_name.get((it["title"] + "|" + it["company"]).lower())
+            old = by_url.get(it["url"]) or (by_name.get((it["title"] + "|" + it["company"]).lower()) if it["company"] else None)
             if old:
                 for k in ("company", "location", "salary", "deadline"):
                     if it[k] and not old.get(k):
@@ -178,7 +208,7 @@ def main():
                 updated += 1
             else:
                 slug = re.sub(r"[^a-z0-9]+", "-", it["url"].lower().split("//")[-1])[-60:].strip("-")
-                it.update({"id": "auto-" + slug, "added": NOW.isoformat(timespec="seconds"),
+                it.update({"id": "auto-" + hashlib.sha256(it["url"].encode()).hexdigest()[:20], "added": NOW.isoformat(timespec="seconds"),
                            "lastSeen": NOW.isoformat(timespec="seconds"), "checked": today, "auto": True})
                 jobs.append(it)
                 by_url[it["url"]] = it
@@ -207,9 +237,15 @@ def main():
         return True
 
     before = len(jobs)
-    jobs = [j for j in jobs if keep(j)]
+    # Preserve existing opportunities: absence from a feed is not proof of closure.
+    # Expired records remain visible via the existing expired filter.
+    jobs = jobs
     removed = before - len(jobs)
 
+    (ROOT / 'data/status.json').write_text(json.dumps({'attempted':NOW.isoformat(timespec='seconds'),'sources':statuses,'added':added,'updated_count':updated},ensure_ascii=False,indent=2),encoding='utf-8')
+    if not any(x['status']=='ok' for x in statuses):
+        print('No nonempty successful source; preserving jobs.json')
+        return
     DATA.write_text(json.dumps({"updated": NOW.isoformat(timespec="seconds"), "jobs": jobs},
                                ensure_ascii=False, indent=1), encoding="utf-8")
     print("\n".join(report))
