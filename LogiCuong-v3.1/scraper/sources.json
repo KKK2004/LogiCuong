@@ -1,0 +1,9 @@
+{
+  "legacy_enabled": false,
+  "feeds": [],
+  "examples_disabled": [
+    {"kind":"rss","name":"Tên nguồn RSS","url":"https://example.com/jobs.rss","company":""},
+    {"kind":"greenhouse","name":"Tên doanh nghiệp","board":"board-token","company":"Tên doanh nghiệp"},
+    {"kind":"lever","name":"Tên doanh nghiệp","board":"board-token","company":"Tên doanh nghiệp"}
+  ]
+}

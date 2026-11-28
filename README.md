@@ -1,107 +1,29 @@
-# LogiCuong — Thực tập, việc làm & thạc sĩ Logistics
+# LogiCuong 3.1 — Automated Job Intelligence
 
-Trang web tự cập nhật 3 nhóm tin ngành logistics và các ngành liên quan (kho vận, xuất nhập khẩu, chứng từ, hải quan, forwarding, mua hàng, chuỗi cung ứng, vận tải):
+Giữ nguyên 109 bản ghi và chức năng phiên bản 2.0. Không cần Meta API, token Facebook, AI trả phí hay hồ sơ doanh nghiệp.
 
-- **Thực tập**
-- **Việc làm không cần kinh nghiệm** (cho sinh viên mới ra trường)
-- **Thạc sĩ** trong và ngoài nước, kèm học bổng
+## Chạy thử trên Windows
+1. Giải nén ZIP. Mở thư mục chứa index.html trong File Explorer.
+2. Gõ `cmd` vào thanh địa chỉ, Enter.
+3. Chạy `py -m http.server 8000` (cần Python). Mở http://localhost:8000.
+4. Chọn Nhập tin, dán link và văn bản được phép sử dụng, bấm Tự điền thông tin, kiểm tra và sửa từng trường, chọn loại tin, lưu. Tin riêng chỉ nằm trong trình duyệt, không đăng công khai. Xuất JSON riêng để giữ bản sao; chưa có chức năng nhập lại JSON tin riêng.
 
-- Ai có link cũng vào xem được, không cần đăng nhập.
-- Tin được cập nhật theo 2 đường:
-  1. **Tự quét mỗi 5 phút** thực tập và việc làm không cần kinh nghiệm từ CareerViet, Joboko (TopCV đang chặn) qua GitHub Actions. Chương trình thạc sĩ được thêm tay hoặc qua form.
-  2. **Mọi người gửi tin qua Google Form.** Tin hiện trên trang sau khoảng 5 phút.
-- Trang đang mở sẽ tự tải lại dữ liệu mỗi 5 phút.
-- Hoàn toàn miễn phí: chạy bằng GitHub Pages, GitHub Actions và Google Sheets.
+## GitHub và cập nhật tự động
+- Sao lưu repository và hồ sơ ứng tuyển trước khi cập nhật. Giải nén và thay các file tương ứng ở root repository, giữ cả `.github/workflows/update.yml` (dùng Git hoặc GitHub Desktop nếu giao diện upload không nhận thư mục ẩn).
+- Trong Settings > Actions > General, kiểm tra quyền workflow ghi repository. Vào Actions > Quét tin thực tập > Run workflow. Workflow cập nhật jobs.json và status.json mỗi 30 phút, có thể trễ; nếu không có nguồn phù hợp, giữ nguyên jobs.json.
+- GitHub Pages: Settings > Pages > Deploy from a branch > main / root. Netlify: kết nối repository, publish directory `.`; không cần build command. Deploy bằng kéo thả không tự nhận thay đổi GitHub.
 
-## Các file
+## Bật nguồn hợp lệ
+Mặc định tắt bộ quét HTML cũ (TopCV, CareerViet, Joboko) vì chưa xác nhận quyền thu thập và khả năng chạy hiện tại. Chỉ đặt `legacy_enabled: true` trong `scraper/sources.json` sau khi kiểm tra điều khoản và quyền sử dụng từng nguồn; nếu chỉ được phép một số nguồn thì chỉnh danh sách SOURCES trong scrape.py trước. Không vượt CAPTCHA, đăng nhập hoặc giới hạn truy cập.
 
-| File | Dùng để |
-|---|---|
-| `index.html` | Trang web |
-| `config.js` | Nơi dán link Google Sheet và Google Form (bước 3) |
-| `data/jobs.json` | Danh sách tin (bộ quét tự ghi vào đây) |
-| `scraper/scrape.py` | Bộ quét tin |
-| `.github/workflows/update.yml` | Lịch chạy bộ quét mỗi 30 phút |
+Mở scraper/sources.json. Thêm nguồn được phép vào mảng `feeds`; ví dụ trong `examples_disabled` chỉ là mẫu cấu hình, không phải nguồn đang chạy. RSS cần URL HTTPS thực tế; Greenhouse/Lever cần board token chính xác của doanh nghiệp và quyền sử dụng dữ liệu. Các feed lọc theo tiêu đề Logistics và dấu hiệu thực tập hoặc việc làm đầu vào; không suy diễn mức lương hay hạn nộp. Nguồn ngoài Việt Nam có thể xuất hiện nếu cấu hình board ngoài Việt Nam. Kiểm tra trang trạng thái cập nhật sau mỗi lần chạy.
 
----
+## Giới hạn
+- Nhập Facebook bán tự động theo mẫu từ khóa, không dùng AI/OCR, không quét Group/Fanpage, không chỉ dán link để đọc nội dung.
+- Chưa có nguồn API/RSS thực tế được xác nhận hoặc bật mặc định. Không có cam kết thu được tin mới trước khi cấu hình và thử nguồn.
+- Không xóa tin khi nguồn lỗi hoặc biến mất; hạn đã biết vẫn được lọc theo giao diện cũ. Tin không có hạn cần kiểm tra tại nguồn.
+- Google Form/Sheet tùy chọn: xem README-original.md; không công khai dữ liệu cá nhân. Hồ sơ ứng tuyển và tin riêng không đồng bộ thiết bị.
+- Không đưa token Facebook lên GitHub; thu hồi token đã hiển thị trong ảnh.
 
-## Bước 1 — Đưa lên GitHub (khoảng 10 phút)
-
-1. Tạo tài khoản miễn phí tại https://github.com (nếu chưa có).
-2. Bấm **+** (góc trên phải), chọn **New repository**:
-   - Repository name: `thuc-tap-logistics`
-   - Chọn **Public**
-   - Bấm **Create repository**.
-3. Trong repository mới, bấm **uploading an existing file** (hoặc **Add file → Upload files**).
-4. Giải nén file zip. Mở thư mục `thuc-tap-logistics` rồi **kéo toàn bộ nội dung bên trong** vào trang upload. Phải có cả thư mục `.github`, vì đây là thư mục ẩn:
-   - Trên **Mac**, nhấn `Cmd + Shift + .` trong Finder để hiện thư mục ẩn.
-   - Trên **Windows**, thư mục này hiện sẵn.
-5. Bấm **Commit changes**.
-
-## Bước 2 — Bật trang web và bộ quét tự động
-
-1. Vào **Settings → Pages**:
-   - Source: **Deploy from a branch**
-   - Branch: **main**, thư mục **/ (root)**
-   - Bấm **Save**.
-
-   Khoảng 1–2 phút sau, trang có link dạng `https://<tên-tài-khoản>.github.io/thuc-tap-logistics/`. Đây là link để gửi cho mọi người.
-2. Vào **Settings → Actions → General**. Kéo xuống mục **Workflow permissions**, chọn **Read and write permissions**, rồi bấm **Save**.
-3. Vào tab **Actions**:
-   - Nếu GitHub hỏi, bấm bật workflow.
-   - Chọn **Quét tin thực tập**, bấm **Run workflow** để chạy thử ngay.
-
-   Xong lần chạy thử, từ đó bộ quét tự chạy mỗi 30 phút.
-
-## Bước 3 — Cho mọi người gửi tin (Google Form + Google Sheet)
-
-1. Vào https://forms.google.com và tạo form mới, ví dụ tên "Gửi tin thực tập logistics". Tạo các câu hỏi với **tiêu đề đúng như sau**:
-
-   | Tiêu đề câu hỏi | Kiểu câu hỏi |
-   |---|---|
-   | Loại tin | Trắc nghiệm: Thực tập / Việc làm không cần kinh nghiệm / Thạc sĩ |
-   | Vị trí | Trả lời ngắn (bắt buộc; với thạc sĩ ghi tên chương trình) |
-   | Công ty | Trả lời ngắn (với thạc sĩ ghi tên trường) |
-   | Khu vực | Trả lời ngắn |
-   | Lương/trợ cấp | Trả lời ngắn |
-   | Hạn nộp | Ngày |
-   | Link tin | Trả lời ngắn |
-   | Ghi chú | Đoạn |
-
-2. Vào tab **Câu trả lời**, bấm **Liên kết với Trang tính** để tạo Google Sheet.
-3. Trong Google Sheet:
-   - Vào **Tệp → Cài đặt**, chọn Ngôn ngữ/khu vực là **Việt Nam** để ngày tháng hiểu đúng.
-   - Vào **Tệp → Chia sẻ → Xuất bản lên web**:
-     - Chọn trang tính **Câu trả lời biểu mẫu 1** và định dạng **Giá trị được phân tách bằng dấu phẩy (.csv)**.
-     - Bấm **Xuất bản**, rồi sao chép link.
-4. Trong Google Form, bấm **Gửi**, chọn biểu tượng 🔗 rồi sao chép link form.
-5. Trên GitHub, mở file `config.js` và bấm biểu tượng ✏️ để sửa:
-   - Dán link CSV vào `SHEET_CSV_URL: ""`.
-   - Dán link form vào `FORM_URL: ""`.
-   - Bấm **Commit changes**.
-
-Từ giờ ai gửi form thì tin sẽ hiện trên trang sau khoảng 5 phút. Muốn **gỡ tin rác**, bạn chỉ cần xoá dòng đó trong Google Sheet.
-
----
-
-## Câu hỏi thường gặp
-
-**Bộ quét lấy tin như thế nào?**
-Bộ quét đọc các trang danh sách thực tập công khai của TopCV, CareerViet và Joboko. Nó chỉ lấy tin có chữ "thực tập/intern/TTS" và từ khoá ngành logistics. Tin mới có nhãn **Mới** trên trang. Bộ quét cũng tự gỡ tin:
-- hết hạn quá 7 ngày;
-- không còn xuất hiện trên nguồn sau 21 ngày;
-- không có hạn nộp và đã đăng quá 45 ngày.
-
-Các mốc này chỉnh được ở đầu file `scraper/scrape.py`.
-
-**Sao không tự quét LinkedIn và Facebook?**
-Hai trang này yêu cầu đăng nhập và không cho thu thập tự động. Tin từ LinkedIn hay nhóm Facebook, mọi người gửi qua Google Form.
-
-**Một nguồn báo LỖI trong tab Actions?**
-Có thể trang đó đổi giao diện hoặc tạm chặn truy cập. Các nguồn khác vẫn chạy bình thường. Xem chi tiết trong lần chạy gần nhất ở tab **Actions**.
-
-**Thêm nguồn khác?**
-Thêm một dòng vào danh sách `SOURCES` trong `scraper/scrape.py`, gồm: tên, link trang danh sách, và mẫu link của tin chi tiết.
-
-**Lưu ý khi dùng**
-Hãy tôn trọng điều khoản của từng trang nguồn và giữ tần suất quét vừa phải (mặc định 30 phút). Luôn mở tin gốc để kiểm tra trước khi ứng tuyển.
+## Facebook qua Google Alerts (3.1)
+Trong GitHub: Settings > Secrets and variables > Actions > New repository secret. Name: GOOGLE_ALERTS_FEEDS. Value: JSON object dạng {"Logistics Intern":"https://www.google.com/alerts/feeds/123/456"} (thay bằng nguồn thật). Không commit Secret hoặc URL RSS. Actions > Quét tin thực tập > Run workflow. Nguồn Facebook chỉ nhận link bài đăng trực tiếp và tin có dấu hiệu Logistics + thực tập/đầu vào; không tự truy cập Facebook. Mỗi tin được ghi chú chưa xác minh; mức lương, địa điểm, công ty và hạn nộp không tự suy đoán. Nguồn rỗng không phải lỗi. Không bảo đảm tìm được bài mới; Google chỉ lập chỉ mục một phần Facebook.
