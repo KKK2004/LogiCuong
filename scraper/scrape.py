@@ -1,4 +1,4 @@
-"""Quét tin thực tập logistics từ các trang tuyển dụng công khai và cập nhật data/jobs.json.
+"""Quét tin thực tập và việc làm không cần kinh nghiệm ngành logistics từ các trang tuyển dụng công khai và cập nhật data/jobs.json.
 
 Chạy tự động bằng GitHub Actions (.github/workflows/update.yml), hoặc chạy tay:
     pip install requests beautifulsoup4
@@ -23,19 +23,30 @@ VN = timezone(timedelta(hours=7))
 NOW = datetime.now(VN)
 
 # ---- Cấu hình nguồn -------------------------------------------------------
-# need_kw=True: chỉ lấy tin có từ khoá logistics trong tên (dùng cho trang danh sách chung).
+# kind="intern": chỉ lấy tin có chữ thực tập/intern.
+# kind="fresher": trang lọc "Không yêu cầu kinh nghiệm"; lấy tin có từ khoá logistics (tin thực tập vẫn xếp vào Thực tập).
+# need_kw=True: chỉ lấy tin có từ khoá logistics trong tên.
+CV_LINK = r"careerviet\.vn/vi/tim-viec-lam/[^/]+\.[0-9A-Fa-f]+\.html"
 SOURCES = [
     {"name": "TopCV", "url": "https://www.topcv.vn/tim-viec-lam-thuc-tap-sinh-kcr711", "pages": 3,
-     "page_param": "page", "link": r"topcv\.vn/viec-lam/[^/]+/\d+\.html", "need_kw": False},
+     "page_param": "page", "link": r"topcv\.vn/viec-lam/[^/]+/\d+\.html", "need_kw": False, "kind": "intern"},
     {"name": "CareerViet", "url": "https://careerviet.vn/viec-lam/logistics-ke1-vi.html", "pages": 1,
-     "link": r"careerviet\.vn/vi/tim-viec-lam/[^/]+\.[0-9A-Fa-f]+\.html", "need_kw": True},
+     "link": r"careerviet\.vn/vi/tim-viec-lam/[^/]+\.[0-9A-Fa-f]+\.html", "need_kw": True, "kind": "intern"},
     {"name": "CareerViet", "url": "https://careerviet.vn/viec-lam/xuat-nhap-khau-c18e1-vi.html", "pages": 1,
-     "link": r"careerviet\.vn/vi/tim-viec-lam/[^/]+\.[0-9A-Fa-f]+\.html", "need_kw": True},
+     "link": r"careerviet\.vn/vi/tim-viec-lam/[^/]+\.[0-9A-Fa-f]+\.html", "need_kw": True, "kind": "intern"},
     {"name": "Joboko", "url": "https://vn.joboko.com/tim-viec-lam-thuc-tap-sinh-logistics", "pages": 1,
-     "link": r"joboko\.com/viec-lam-[^\"'?#]+-xvi\d+", "need_kw": True},
+     "link": r"joboko\.com/viec-lam-[^\"'?#]+-xvi\d+", "need_kw": True, "kind": "intern"},
     {"name": "Joboko", "url": "https://vn.joboko.com/tim-viec-lam-thuc-tap-sinh-xuat-nhap-khau", "pages": 1,
-     "link": r"joboko\.com/viec-lam-[^\"'?#]+-xvi\d+", "need_kw": True},
+     "link": r"joboko\.com/viec-lam-[^\"'?#]+-xvi\d+", "need_kw": True, "kind": "intern"},
+    # Việc làm không yêu cầu kinh nghiệm (CareerViet: đuôi -kn1 = Không yêu cầu kinh nghiệm, -kn2 = Chưa có kinh nghiệm)
+    {"name": "CareerViet", "url": "https://careerviet.vn/viec-lam/logistics-kn1-vi.html", "pages": 1, "link": CV_LINK, "need_kw": True, "kind": "fresher"},
+    {"name": "CareerViet", "url": "https://careerviet.vn/viec-lam/logistics-kn2-vi.html", "pages": 1, "link": CV_LINK, "need_kw": True, "kind": "fresher"},
+    {"name": "CareerViet", "url": "https://careerviet.vn/viec-lam/xuat-nhap-khau-kn1-vi.html", "pages": 1, "link": CV_LINK, "need_kw": True, "kind": "fresher"},
+    {"name": "CareerViet", "url": "https://careerviet.vn/viec-lam/mua-hang-kn1-vi.html", "pages": 1, "link": CV_LINK, "need_kw": True, "kind": "fresher"},
+    {"name": "CareerViet", "url": "https://careerviet.vn/viec-lam/kho-van-kn1-vi.html", "pages": 1, "link": CV_LINK, "need_kw": True, "kind": "fresher"},
 ]
+
+SENIOR = re.compile(r"có kinh nghiệm|senior|trưởng|quản lý|manager|giám sát|supervisor|leader|giám đốc|director|chuyên gia", re.I)
 
 INTERN = re.compile(r"thực tập|thuc tap|intern|\btts\b|học việc|trainee", re.I)
 LOGI = re.compile(
@@ -69,6 +80,11 @@ def pick(box, *hints):
 
 
 def find_deadline(text):
+    m = re.search(r"còn[:\s]*(\d+)\s*ngày", text, re.I)
+    if m:
+        return (NOW + timedelta(days=int(m.group(1)))).strftime("%Y-%m-%d")
+    if re.search(r"(hạn nộp|cơ hội ứng tuyển)[^0-9]{0,20}hôm nay", text, re.I):
+        return NOW.strftime("%Y-%m-%d")
     m = re.search(r"(?:hạn nộp|hạn|deadline)[^0-9]{0,15}(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})", text, re.I)
     if not m:
         return ""
@@ -109,7 +125,11 @@ def scrape(src):
                     break
                 box = box.parent
             text = clean(box.get_text(" "))
-            if not INTERN.search(title):
+            if INTERN.search(title):
+                typ = "intern"
+            elif src.get("kind") == "fresher" and not SENIOR.search(title):
+                typ = "fresher"
+            else:
                 continue
             if src.get("need_kw") and not LOGI.search(title):
                 continue
@@ -122,6 +142,7 @@ def scrape(src):
                 "url": href,
                 "note": posted_note(text),
                 "source": src["name"],
+                "type": typ,
             }
         time.sleep(2)
     return list(found.values())
@@ -149,6 +170,8 @@ def main():
                 for k in ("company", "location", "salary", "deadline"):
                     if it[k] and not old.get(k):
                         old[k] = it[k]
+                if not old.get("type"):
+                    old["type"] = it["type"]
                 if old.get("auto"):
                     old["lastSeen"] = NOW.isoformat(timespec="seconds")
                 old["checked"] = today
@@ -174,7 +197,7 @@ def main():
         if j.get("auto") and j.get("lastSeen"):
             if datetime.fromisoformat(j["lastSeen"]) < NOW - timedelta(days=AUTO_UNSEEN_DAYS):
                 return False
-        if not d and j.get("added"):
+        if not d and j.get("added") and j.get("type") != "master":
             try:
                 a = datetime.fromisoformat(j["added"].replace("Z", "+00:00"))
                 if a < NOW - timedelta(days=NO_DEADLINE_MAX_DAYS):
