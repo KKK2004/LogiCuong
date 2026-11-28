@@ -2,7 +2,7 @@ name: Quét tin thực tập
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "*/5 * * * *"   # mỗi 5 phút (mức nhanh nhất GitHub cho phép; có thể chạy trễ)
   workflow_dispatch:
 
 permissions:
