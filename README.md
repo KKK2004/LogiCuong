@@ -1,10 +1,14 @@
-# LogiCuong — Bảng tin thực tập Logistics
+# LogiCuong — Thực tập, việc làm & thạc sĩ Logistics
 
-Trang web tự cập nhật tin tuyển **thực tập sinh** ngành logistics và các ngành liên quan: kho vận, xuất nhập khẩu, chứng từ, hải quan, forwarding, mua hàng, chuỗi cung ứng, vận tải.
+Trang web tự cập nhật 3 nhóm tin ngành logistics và các ngành liên quan (kho vận, xuất nhập khẩu, chứng từ, hải quan, forwarding, mua hàng, chuỗi cung ứng, vận tải):
+
+- **Thực tập**
+- **Việc làm không cần kinh nghiệm** (cho sinh viên mới ra trường)
+- **Thạc sĩ** trong và ngoài nước, kèm học bổng
 
 - Ai có link cũng vào xem được, không cần đăng nhập.
 - Tin được cập nhật theo 2 đường:
-  1. **Tự quét mỗi 30 phút** từ TopCV, CareerViet và Joboko (qua GitHub Actions).
+  1. **Tự quét mỗi 5 phút** thực tập và việc làm không cần kinh nghiệm từ CareerViet, Joboko (TopCV đang chặn) qua GitHub Actions. Chương trình thạc sĩ được thêm tay hoặc qua form.
   2. **Mọi người gửi tin qua Google Form.** Tin hiện trên trang sau khoảng 5 phút.
 - Trang đang mở sẽ tự tải lại dữ liệu mỗi 5 phút.
 - Hoàn toàn miễn phí: chạy bằng GitHub Pages, GitHub Actions và Google Sheets.
@@ -55,8 +59,9 @@ Trang web tự cập nhật tin tuyển **thực tập sinh** ngành logistics v
 
    | Tiêu đề câu hỏi | Kiểu câu hỏi |
    |---|---|
-   | Vị trí | Trả lời ngắn (bắt buộc) |
-   | Công ty | Trả lời ngắn |
+   | Loại tin | Trắc nghiệm: Thực tập / Việc làm không cần kinh nghiệm / Thạc sĩ |
+   | Vị trí | Trả lời ngắn (bắt buộc; với thạc sĩ ghi tên chương trình) |
+   | Công ty | Trả lời ngắn (với thạc sĩ ghi tên trường) |
    | Khu vực | Trả lời ngắn |
    | Lương/trợ cấp | Trả lời ngắn |
    | Hạn nộp | Ngày |
