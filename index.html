@@ -139,6 +139,7 @@ function parseD(s){s=String(s||'').trim();let m=/^(\d{4})-(\d{1,2})-(\d{1,2})/.e
 const daysLeft=j=>{const d=parseD(j.deadline);return d?Math.round((d-today())/DAY):null};
 const state=j=>{const n=daysLeft(j);return n===null?'unk':n<0?'exp':n<=7?'urg':'open'};
 const isNew=j=>{const a=Date.parse(j.added||'');return a&&(Date.now()-a)<3*DAY};
+const isList=j=>j.linkType==='list'||/linkedin\.com\/jobs\/search|\/search\/\?q=|google\.com\/search|careerviet\.vn\/viec-lam\//.test(j.url||'');
 const fmt=d=>d.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'});
 const areasOf=j=>{const t=(j.title+' '+(j.note||'')+' '+(j.company||'')).toLowerCase();const a=AREAS.filter(x=>x.w.some(w=>t.includes(w))).map(x=>x.k);return a.length?a:['other']};
 try{S.track=JSON.parse(localStorage.getItem('ttl-track')||'{}')}catch(e){S.track={}}
@@ -178,7 +179,7 @@ function renderList(){const r=filtered(),el=$('list');
       <div><h3>${esc(j.title)}</h3><div class="meta">${esc(j.company||'Chưa rõ công ty')} · ${esc(j.location||'Chưa rõ nơi')}${j.salary?' · '+esc(j.salary):''}</div>
       <div class="tags">${isNew(j)?'<span class="tag new">Mới</span>':''}${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${j.source?`<span class="tag">Nguồn: ${esc(j.source)}</span>`:''}</div>
       ${j.note?`<p class="note">${esc(j.note)}</p>`:''}</div>
-      <div class="side">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">Mở tin gốc →</a>`:''}
+      <div class="side">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${isList(j)?'Tìm tin này trên '+esc(j.source||'trang nguồn')+' →':'Mở tin gốc →'}</a>`:''}
       <select data-tr="${esc(j.id)}" aria-label="Trạng thái của tôi">${STATUS.map(([v,l])=>`<option value="${v}"${tr===v?' selected':''}>${l}</option>`).join('')}</select></div></article>`}).join('')}
 function renderLinks(){const words=S.area?AREAS.find(a=>a.k===S.area).w.slice(0,4):['logistics','xuất nhập khẩu','supply chain','kho vận','forwarding','mua hàng'];
   const base=`("thực tập" OR intern OR internship) (${words.map(w=>`"${w}"`).join(' OR ')})`;
