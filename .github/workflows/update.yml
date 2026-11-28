@@ -22,7 +22,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests beautifulsoup4
-      - run: python scraper/scrape.py
+      - name: Quét nguồn tuyển dụng
+        env:
+          GOOGLE_ALERTS_FEEDS: ${{ secrets.GOOGLE_ALERTS_FEEDS }}
+        run: python scraper/scrape.py
       - name: Lưu dữ liệu mới
         run: |
           git config user.name "bang-tin-bot"
