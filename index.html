@@ -64,16 +64,18 @@ input,select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--
 footer{font-size:13px;color:var(--mut)}
 @media(max-width:900px){.ctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ctl input{grid-column:1/-1}.grid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.job{grid-template-columns:72px minmax(0,1fr)}.side{grid-column:1/-1}.dl .big{font-size:24px}.tl .tick.o{display:none}}
+
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px}.brand{font-weight:700;letter-spacing:.05em}.nav a{color:white;text-decoration:none;font-size:14px}.navlinks,.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.navlinks{gap:20px}.tools{margin:14px 0}.tools button,.tools select,.side button{width:auto;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:7px 12px;cursor:pointer;font-size:14px}.tools select{max-width:230px}.tools .active{background:var(--sea);color:var(--bg)}.top{background:linear-gradient(120deg,#102e40,#126b70)}.stat{cursor:pointer;border:1px solid #ffffff30}.stat:hover{background:#ffffff25}.job{border:1px solid var(--line);border-left-width:5px;box-shadow:0 2px 8px #00000006}.job.open{border-left-color:var(--sea)}.job.unk{border-left-color:var(--yel)}.job.urg{border-left-color:var(--red)}.job.exp{border-left-color:var(--mut)}.resultline{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;color:var(--mut);font-size:14px}.pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.stage{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:left;cursor:pointer}.stage strong{display:block;font-size:25px;color:var(--sea)}.stage span{font-size:13px}.stage.active{outline:2px solid var(--sea)}.personal-note{font-size:13px;color:var(--mut);overflow-wrap:anywhere}.pager{display:flex;justify-content:center;gap:12px;align-items:center;margin-top:18px}.pager button{padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer}.pager button:disabled{opacity:.4;cursor:default}.tl{overflow:visible}.skiplink{position:absolute;left:-999px}.skiplink:focus{left:10px;top:10px;z-index:9;background:white;padding:10px}.quality{font-size:13px;color:var(--mut);margin:8px 0}.nav button{background:transparent;color:white;border:1px solid #ffffff70;border-radius:8px;padding:6px 12px;cursor:pointer}html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dark}@media(max-width:600px){.pipeline{grid-template-columns:repeat(2,1fr)}.tools select{max-width:100%}.tools>*{flex:1 1 130px}.navlinks{gap:12px}.job{padding:12px}.nav{margin-bottom:14px}}
 </style>
 <script src="config.js"></script>
 </head>
-<body>
+<body><a class="skiplink" href="#opportunities">Đến danh sách cơ hội</a>
 <header class="band top"><div class="wrap">
-  <div class="live"><span class="dot" id="dot"></span><span id="liveTxt">Đang tải tin…</span></div>
+  <nav class="nav" aria-label="Điều hướng"><span class="brand">LOGICUONG / CAREER HUB</span><div class="navlinks"><a href="#opportunities">Cơ hội</a><a href="#tracker">Hồ sơ của tôi</a><a href="#resources">Nguồn tin</a><button id="theme" type="button">Giao diện</button></div></nav><div class="live"><span class="dot" id="dot"></span><span id="liveTxt">Đang tải tin…</span></div>
   <h1 style="margin-top:10px" id="siteTitle">LogiCuong</h1>
   <p>Thực tập, việc làm không cần kinh nghiệm và chương trình thạc sĩ (trong và ngoài nước) ngành Logistics: kho vận, xuất nhập khẩu, forwarding, mua hàng, chuỗi cung ứng. Gom từ CareerViet, Joboko, LinkedIn, nhóm Facebook và tin mọi người gửi, xếp theo hạn nộp. Trang tự làm mới liên tục.</p>
   <div class="stats">
-    <div class="stat"><div class="big" id="sOpen">–</div><span>đang mở</span></div>
+    <div class="stat"><div class="big" id="sOpen">–</div><span>còn hạn hoặc chưa rõ hạn</span></div>
     <div class="stat"><div class="big" id="sUrg">–</div><span>hết hạn trong 7 ngày</span></div>
     <div class="stat"><div class="big" id="sNew">–</div><span>tin mới 3 ngày qua</span></div>
     <div class="stat"><div class="big" id="sMine">–</div><span>bạn đang theo dõi</span></div>
@@ -86,7 +88,7 @@ footer{font-size:13px;color:var(--mut)}
   <div class="cap">Mỗi khối là một tin; khối đỏ hết hạn trong 7 ngày. Bấm vào khối để tới tin đó.</div>
 </div></section>
 
-<main class="band"><div class="wrap">
+<section class="band" id="tracker"><div class="wrap"><h2>Tiến độ ứng tuyển của tôi</h2><p class="quality">Lưu trên thiết bị này. Bấm vào từng giai đoạn để lọc danh sách.</p><div class="pipeline" id="pipeline"></div><div class="tools"><button id="backup">Sao lưu hồ sơ</button><button id="restore">Khôi phục hồ sơ</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></div></section><main class="band" id="opportunities"><div class="wrap">
   <div class="tabs" id="tabs" role="tablist"></div>
   <div class="ctl">
     <input id="q" type="search" placeholder="Tìm vị trí, công ty, từ khoá…" aria-label="Tìm kiếm">
@@ -97,11 +99,11 @@ footer{font-size:13px;color:var(--mut)}
     </select>
     <select id="sort" aria-label="Sắp xếp"><option value="deadline">Hạn nộp gần nhất</option><option value="added">Mới thêm nhất</option></select>
   </div>
-  <div class="chips" id="areas"></div>
+  <div class="chips" id="areas"></div><div class="tools"><select id="source" aria-label="Nguồn tin"><option value="">Mọi nguồn tin</option></select><select id="quality" aria-label="Loại liên kết"><option value="">Mọi loại liên kết</option><option value="direct">Link tin riêng</option><option value="list">Link danh sách</option></select><button id="hcm">TP. Hồ Chí Minh</button><button id="reset">Xóa bộ lọc</button><button id="refresh">Tải lại</button><button id="export">Xuất CSV</button></div><div class="resultline"><span id="resultCount" aria-live="polite"></span><span>Hạn chưa rõ cần kiểm tra tại nguồn</span></div>
   <div class="list" id="list"><div class="empty">Đang tải tin…</div></div>
-</div></main>
+<div class="pager" id="pager"></div></div></main>
 
-<section class="band" style="background:var(--card)"><div class="wrap grid2">
+<section class="band" id="resources" style="background:var(--card)"><div class="wrap grid2">
   <div>
     <h2>Gửi tin bạn biết</h2>
     <p style="margin:0 0 12px;color:var(--mut)">Thấy tin thực tập, việc làm cho người mới hay chương trình thạc sĩ hay? Gửi qua form — tin sẽ hiện trên trang này sau vài phút cho mọi người cùng thấy.</p>
@@ -141,6 +143,8 @@ const S={base:[],extra:[],jobs:[],track:{},type:'all',q:'',area:'',loc:'',st:'op
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>/^https:\/\//i.test(String(u||'').trim())?String(u).trim():'';
+const norm=v=>String(v??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+Object.assign(S,{source:'',quality:'',stage:'',hcm:false,page:1,notes:{}});try{S.notes=JSON.parse(localStorage.getItem('lc-notes')||'{}')||{}}catch(e){};
 const DAY=864e5;
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 function parseD(s){s=String(s||'').trim();let m=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s);if(m)return new Date(+m[1],m[2]-1,+m[3]);m=/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/.exec(s);if(m)return new Date(+m[3],m[2]-1,+m[1]);return null}
@@ -162,24 +166,24 @@ function sheetToJobs(text){const rows=parseCSV(text).filter(r=>r.some(c=>c.trim(
 
 function merge(){const seen=new Set(),out=[];for(const j of [...S.base,...S.extra]){const k=(j.title+'|'+(j.company||'')+'|'+(j.location||'')).toLowerCase().replace(/\s+/g,' ');if(seen.has(k))continue;seen.add(k);out.push(j)}S.jobs=out}
 
-function filtered(){const q=S.q.toLowerCase();
+function filtered(){const q=norm(S.q);
   let r=S.jobs.filter(j=>{const s=state(j),mine=S.track[j.id];
     if(S.type!=='all'&&typeOf(j)!==S.type)return false;
     if(S.st==='open'&&s==='exp')return false;if(S.st==='urg'&&s!=='urg')return false;if(S.st==='exp'&&s!=='exp')return false;
     if(S.st==='new'&&!isNew(j))return false;if(S.st==='mine'&&(!mine||mine==='skip'))return false;
     if(S.loc&&!(j.location||'').includes(S.loc))return false;if(S.area&&!areasOf(j).includes(S.area))return false;
-    if(q&&!(j.title+' '+j.company+' '+j.location+' '+j.note+' '+j.source).toLowerCase().includes(q))return false;return true});
+    if(S.source&&j.source!==S.source)return false;if(S.quality&&(S.quality==='list'?!isList(j):(!safeUrl(j.url)||isList(j))))return false;if(S.stage&&mine!==S.stage)return false;if(S.hcm&&!/ho chi minh|hcm|sai gon|tp\. ?hcm/.test(norm(j.location)))return false;if(q&&!q.split(/\s+/).every(w=>norm([j.title,j.company,j.location,j.note,j.source].join(' ')).includes(w)))return false;return true});
   if(S.sort==='added')r.sort((a,b)=>String(b.added||'').localeCompare(String(a.added||'')));
   else r.sort((a,b)=>{const x=daysLeft(a),y=daysLeft(b);if(x===null&&y===null)return String(b.added||'').localeCompare(String(a.added||''));if(x===null)return 1;if(y===null)return-1;return x-y});
   return r}
-function renderStats(){const st=S.jobs.map(state);$('sOpen').textContent=st.filter(s=>s!=='exp').length;$('sUrg').textContent=st.filter(s=>s==='urg').length;$('sNew').textContent=S.jobs.filter(isNew).length;$('sMine').textContent=Object.values(S.track).filter(v=>v&&v!=='skip').length}
+function renderStats(){const st=S.jobs.map(state);$('sOpen').textContent=st.filter(s=>s!=='exp').length;$('sUrg').textContent=st.filter(s=>s==='urg').length;$('sNew').textContent=S.jobs.filter(isNew).length;$('sMine').textContent=S.jobs.filter(j=>S.track[j.id]&&S.track[j.id]!=='skip').length;renderPipeline()}
 function renderLocs(){const set=[...new Set(S.jobs.flatMap(j=>String(j.location||'').split(/[,/;]/).map(s=>s.trim()).filter(Boolean)))].sort();const cur=$('loc').value;$('loc').innerHTML='<option value="">Mọi khu vực</option>'+set.map(l=>`<option${l===cur?' selected':''}>${esc(l)}</option>`).join('')}
 function renderTabs(){$('tabs').innerHTML=TYPES.map(t=>{const n=S.jobs.filter(j=>(t.k==='all'||typeOf(j)===t.k)&&state(j)!=='exp').length;return `<button class="tab" role="tab" data-t="${t.k}" aria-selected="${S.type===t.k}">${esc(t.n)}<b>${n}</b></button>`}).join('');$('areas').style.display=S.type==='master'?'none':''}
 function renderAreas(){$('areas').innerHTML=[{k:'',n:'Mọi mảng'},...AREAS].map(a=>`<button class="chip" data-a="${a.k}" aria-pressed="${S.area===a.k}">${esc(a.n)}</button>`).join('')}
 function renderTl(){const N=45,t0=today();let h=`<div class="today" style="left:0"></div>`;for(let i=0;i<=N;i+=7){const d=new Date(+t0+i*DAY);h+=`<div class="tick${i%14?' o':''}" style="left:${i/N*100}%">${i?fmt(d):'Hôm nay'}</div>`}
   const stack={};S.jobs.forEach(j=>{const n=daysLeft(j);if(n===null||n<0||n>N)return;const k=stack[n]=(stack[n]||0)+1;
-    h+=`<button class="box${n<=7?' urg':''}" data-go="${esc(j.id)}" title="${esc(j.title)} — còn ${n} ngày" aria-label="${esc(j.title)}, còn ${n} ngày" style="left:calc(${n/N*100}% + 11px);height:16px;bottom:${(k-1)*18}px"></button>`});$('tl').innerHTML=h}
-function renderList(){const r=filtered(),el=$('list');
+    h+=`<button class="box${n<=7?' urg':''}" data-go="${esc(j.id)}" title="${esc(j.title)} — còn ${n} ngày" aria-label="${esc(j.title)}, còn ${n} ngày" style="left:calc(${n/N*100}% + 11px);height:16px;bottom:${(k-1)*18}px"></button>`});$('tl').innerHTML=h;$('tl').style.height=Math.max(96,...Object.values(stack).map(n=>n*18+10))+'px'}
+function renderList(){const all=filtered(),el=$('list'),pages=Math.max(1,Math.ceil(all.length/15));S.page=Math.min(S.page,pages);const r=all.slice((S.page-1)*15,S.page*15);$('resultCount').textContent=all.length+' kết quả'+(S.stage?' · '+STATUS.find(x=>x[0]===S.stage)[1]:'');$('pager').innerHTML=pages>1?`<button id="prev" ${S.page===1?'disabled':''}>Trước</button><span>Trang ${S.page}/${pages}</span><button id="next" ${S.page===pages?'disabled':''}>Sau</button>`:'';
   if(!S.jobs.length){el.innerHTML='<div class="empty">Chưa tải được tin. Thử tải lại trang sau ít phút.</div>';return}
   if(!r.length){el.innerHTML='<div class="empty">Không có tin khớp bộ lọc này.</div>';return}
   el.innerHTML=r.map(j=>{const s=state(j),n=daysLeft(j),d=parseD(j.deadline),u=safeUrl(j.url),tr=S.track[j.id]||'';
@@ -188,27 +192,41 @@ function renderList(){const r=filtered(),el=$('list');
     return `<article class="job ${s}" id="j-${esc(j.id)}" tabindex="-1"><div class="dl">${dl}</div>
       <div><h3>${esc(j.title)}</h3><div class="meta">${esc(j.company||(typeOf(j)==='master'?'Chưa rõ trường':'Chưa rõ công ty'))} · ${esc(j.location||'Chưa rõ nơi')}${j.salary?' · '+esc(j.salary):''}</div>
       <div class="tags">${isNew(j)?'<span class="tag new">Mới</span>':''}${typeOf(j)!=='intern'?`<span class="tag t-${typeOf(j)}">${typeOf(j)==='master'?'Thạc sĩ':'Không cần kinh nghiệm'}</span>`:''}${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}${j.source?`<span class="tag">Nguồn: ${esc(j.source)}</span>`:''}</div>
-      ${j.note?`<p class="note">${esc(j.note)}</p>`:''}</div>
+      ${j.note?`<p class="note">${esc(j.note)}</p>`:''}<div class="quality">${isList(j)?'Liên kết danh sách — cần tìm tin cụ thể':u?'Liên kết tin riêng — chưa xác minh còn tuyển':'Chưa có liên kết'}${j.checked?' · Ngày ghi nhận: '+esc(j.checked):''}</div>${S.notes[j.id]?`<p class="personal-note">Ghi chú cá nhân: ${esc(S.notes[j.id])}</p>`:''}</div>
       <div class="side">${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${isList(j)?'Xem trên '+esc(j.source||'trang nguồn')+' →':(typeOf(j)==='master'?'Xem chương trình →':'Mở tin gốc →')}</a>`:''}
-      <select data-tr="${esc(j.id)}" aria-label="Trạng thái của tôi">${STATUS.map(([v,l])=>`<option value="${v}"${tr===v?' selected':''}>${l}</option>`).join('')}</select></div></article>`}).join('')}
+      <select data-tr="${esc(j.id)}" aria-label="Trạng thái của tôi">${STATUS.map(([v,l])=>`<option value="${v}"${tr===v?' selected':''}>${l}</option>`).join('')}</select><button data-note="${esc(j.id)}">Ghi chú cá nhân</button><button data-copy="${esc(j.id)}">Sao chép thông tin</button></div></article>`}).join('')}
 function renderLinks(){const words=S.area?AREAS.find(a=>a.k===S.area).w.slice(0,4):['logistics','xuất nhập khẩu','supply chain','kho vận','forwarding','mua hàng'];
   const pre={intern:'("thực tập" OR intern OR internship)',fresher:'("không yêu cầu kinh nghiệm" OR "không cần kinh nghiệm" OR "mới tốt nghiệp" OR fresher)',master:'("thạc sĩ" OR master OR "học bổng" OR scholarship)',all:'("thực tập" OR intern OR fresher OR "không yêu cầu kinh nghiệm" OR "thạc sĩ")'}[S.type];
   const kw=S.type==='master'?['logistics','supply chain','chuỗi cung ứng']:words;
   const base=`${pre} (${kw.map(w=>`"${w}"`).join(' OR ')})`;
   const sites=[['Mọi nguồn',''],['TopCV','site:topcv.vn'],['CareerViet','site:careerviet.vn'],['YBOX','site:ybox.vn'],['VietnamWorks','site:vietnamworks.com'],['Joboko','site:vn.joboko.com'],['Glints','site:glints.com/vn'],['Facebook','site:facebook.com']];
   $('links').innerHTML=sites.map(([n,s])=>`<a target="_blank" rel="noopener" href="https://www.google.com/search?tbs=qdr:w&q=${encodeURIComponent((s+' '+base).trim())}">${n}</a>`).join('')+`<a target="_blank" rel="noopener" href="https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent((S.area?words[0]:'logistics')+({fresher:' entry level',master:' graduate program'}[S.type]||' intern'))}&location=Vietnam&f_TPR=r604800">LinkedIn (7 ngày)</a>`}
-function render(){renderTabs();renderStats();renderTl();renderList();renderLinks()}
+function render(){renderSources();renderTabs();renderStats();renderTl();renderList();renderLinks()}
 
-$('q').addEventListener('input',e=>{S.q=e.target.value;renderList()});
-$('loc').addEventListener('change',e=>{S.loc=e.target.value;renderList()});
-$('st').addEventListener('change',e=>{S.st=e.target.value;renderList()});
-$('sort').addEventListener('change',e=>{S.sort=e.target.value;renderList()});
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;S.type=b.dataset.t;if(S.type==='master')S.area='';renderTabs();renderAreas();renderList();renderLinks()});
-$('areas').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;S.area=b.dataset.a;renderAreas();renderList();renderLinks()});
-$('tl').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;S.st='all';$('st').value='all';S.q='';$('q').value='';S.area='';S.type='all';S.loc='';$('loc').value='';renderTabs();renderAreas();renderList();const c=document.getElementById('j-'+b.dataset.go);if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.focus({preventScroll:true})}});
-$('list').addEventListener('change',e=>{const s=e.target.closest('[data-tr]');if(!s)return;if(s.value)S.track[s.dataset.tr]=s.value;else delete S.track[s.dataset.tr];saveTrack();renderStats()});
+$('q').addEventListener('input',e=>{S.q=e.target.value;S.page=1;renderList()});
+$('loc').addEventListener('change',e=>{S.loc=e.target.value;S.page=1;renderList()});
+$('st').addEventListener('change',e=>{S.st=e.target.value;S.stage='';S.page=1;renderStats();renderList()});
+$('sort').addEventListener('change',e=>{S.sort=e.target.value;S.page=1;renderList()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;S.type=b.dataset.t;S.page=1;if(S.type==='master')S.area='';renderTabs();renderAreas();renderList();renderLinks()});
+$('areas').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;S.area=b.dataset.a;S.page=1;renderAreas();renderList();renderLinks()});
+$('tl').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;resetFilters();S.st='all';$('st').value='all';S.q='';$('q').value='';S.area='';S.type='all';S.loc='';$('loc').value='';renderTabs();renderAreas();S.page=Math.max(1,Math.floor(filtered().findIndex(j=>j.id===b.dataset.go)/15)+1);renderList();const c=document.getElementById('j-'+b.dataset.go);if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.focus({preventScroll:true})}});
+$('list').addEventListener('change',e=>{const s=e.target.closest('[data-tr]');if(!s)return;if(s.value)S.track[s.dataset.tr]=s.value;else delete S.track[s.dataset.tr];saveTrack();renderStats();if(S.stage||S.st==='mine')renderList()});
 
-if(C.SITE_TITLE){$('siteTitle').textContent=C.SITE_TITLE;document.title=C.SITE_TITLE+' – Bảng tin thực tập Logistics'}
+
+function renderSources(){const a=[...new Set(S.jobs.map(j=>j.source).filter(Boolean))].sort();$('source').innerHTML='<option value="">Mọi nguồn tin</option>'+a.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');if(!a.includes(S.source))S.source='';$('source').value=S.source}
+function renderPipeline(){$('pipeline').innerHTML=STATUS.filter(([k])=>k&&k!=='skip').map(([k,l])=>`<button class="stage ${S.stage===k?'active':''}" data-stage="${k}"><strong>${Object.values(S.track).filter(v=>v===k).length}</strong><span>${l}</span></button>`).join('')}
+function resetFilters(){Object.assign(S,{type:'all',q:'',area:'',loc:'',st:'open',sort:'deadline',source:'',quality:'',stage:'',hcm:false,page:1});for(const k of ['q','loc','st','sort','source','quality'])$(k).value=S[k];$('hcm').classList.remove('active');renderAreas();render()}
+$('reset').onclick=resetFilters;$('refresh').onclick=()=>load();
+$('source').onchange=e=>{S.source=e.target.value;S.page=1;renderList()};$('quality').onchange=e=>{S.quality=e.target.value;S.page=1;renderList()};$('hcm').onclick=()=>{S.hcm=!S.hcm;$('hcm').classList.toggle('active',S.hcm);S.page=1;renderList()};
+$('pipeline').onclick=e=>{const b=e.target.closest('[data-stage]');if(!b)return;const k=b.dataset.stage;resetFilters();S.stage=k;S.st='all';$('st').value='all';renderStats();renderList();$('opportunities').scrollIntoView({behavior:'smooth'})};
+$('pager').onclick=e=>{if(e.target.id==='prev')S.page--;else if(e.target.id==='next')S.page++;else return;renderList();$('opportunities').scrollIntoView({behavior:'smooth'})};
+$('list').addEventListener('click',async e=>{const b=e.target.closest('[data-note],[data-copy]');if(!b)return;const id=b.dataset.note||b.dataset.copy,j=S.jobs.find(x=>x.id===id);if(!j)return;if(b.dataset.note){const v=prompt('Ghi chú cá nhân (không gửi lên máy chủ)',S.notes[id]||'');if(v!==null){if(v.trim())S.notes[id]=v.trim().slice(0,3000);else delete S.notes[id];localStorage.setItem('lc-notes',JSON.stringify(S.notes));renderList()}}else{const t=[j.title,j.company,j.location,j.deadline,j.url].filter(Boolean).join('\n');try{await navigator.clipboard.writeText(t);b.textContent='Đã sao chép'}catch(err){prompt('Sao chép thông tin:',t)}}});
+function download(name,content,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$('export').onclick=()=>{const cell=v=>'"'+String(v??'').replace(/^[=+@\-\t\r]/,m=>"'"+m).replace(/"/g,'""')+'"';const rows=[['Vị trí','Công ty','Khu vực','Lương','Hạn nộp','Nguồn','Link','Trạng thái'],...filtered().map(j=>[j.title,j.company,j.location,j.salary,j.deadline,j.source,j.url,STATUS.find(x=>x[0]===(S.track[j.id]||''))?.[1]||''])];download('LogiCuong-co-hoi.csv','\uFEFF'+rows.map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv;charset=utf-8')};
+$('backup').onclick=()=>download('LogiCuong-ho-so.json',JSON.stringify({version:1,track:S.track,notes:S.notes},null,2),'application/json');$('restore').onclick=()=>$('restoreFile').click();$('restoreFile').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>2000000)throw Error();const d=JSON.parse(await f.text());if(d.version!==1||!d.track||!d.notes||Array.isArray(d.track)||Array.isArray(d.notes))throw Error();if(!confirm('Gộp hồ sơ từ bản sao lưu vào dữ liệu hiện tại?'))return;for(const [k,v] of Object.entries(d.track))if(!['__proto__','constructor','prototype'].includes(k)&&STATUS.some(x=>x[0]===v))S.track[k]=v;for(const [k,v] of Object.entries(d.notes))if(!['__proto__','constructor','prototype'].includes(k)&&typeof v==='string')S.notes[k]=v.slice(0,3000);saveTrack();localStorage.setItem('lc-notes',JSON.stringify(S.notes));render()}catch(err){alert('Tệp sao lưu không hợp lệ.')}finally{e.target.value=''}};
+try{document.documentElement.dataset.theme=localStorage.getItem('lc-theme')||''}catch(e){};$('theme').onclick=()=>{const current=document.documentElement.dataset.theme|| (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=current==='dark'?'light':'dark';localStorage.setItem('lc-theme',document.documentElement.dataset.theme)};
+
+if(C.SITE_TITLE){$('siteTitle').textContent=C.SITE_TITLE;document.title=C.SITE_TITLE+' – Career Hub Logistics'}
 $('formBox').innerHTML=safeUrl(C.FORM_URL)?`<a class="btn" href="${esc(safeUrl(C.FORM_URL))}" target="_blank" rel="noopener">Gửi tin →</a>`:'<div class="empty" style="text-align:left">Form gửi tin chưa được bật. Chủ trang làm theo README, bước 3, để bật.</div>';
 
 async function load(){let ok=false;
