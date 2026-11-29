@@ -1,117 +1,164 @@
 {
-  "attempted": "2026-11-29T16:34:40+07:00",
+  "attempted": "2026-11-29T16:44:45+07:00",
   "sources": [
     {
       "name": "Facebook · Tuyen dung Logistics HCM",
       "status": "empty",
-      "count": 0
+      "count": 0,
+      "received": 0,
+      "valid_links": 0
     },
     {
       "name": "Facebook · Logistics Fresher",
       "status": "empty",
-      "count": 0
+      "count": 0,
+      "received": 0,
+      "valid_links": 0
     },
     {
       "name": "Facebook · Supply Chain Management Trainee",
       "status": "empty",
-      "count": 0
+      "count": 0,
+      "received": 0,
+      "valid_links": 0
     },
     {
       "name": "Facebook · Logistics Coordinator",
       "status": "empty",
-      "count": 0
+      "count": 0,
+      "received": 0,
+      "valid_links": 0
     },
     {
       "name": "Facebook · Logistics Intern",
       "status": "empty",
-      "count": 0
+      "count": 0,
+      "received": 0,
+      "valid_links": 0
     },
     {
       "name": "Facebook · Thuc tap sinh chung tu",
       "status": "empty",
-      "count": 0
+      "count": 0,
+      "received": 0,
+      "valid_links": 0
     },
     {
       "name": "Facebook · Thuc tap sinh Logistics",
       "status": "empty",
-      "count": 0
+      "count": 0,
+      "received": 0,
+      "valid_links": 0
     },
     {
       "name": "Facebook · Thuc tap xuat nhap khau",
       "status": "empty",
-      "count": 0
+      "count": 0,
+      "received": 0,
+      "valid_links": 0
     },
     {
       "name": "Facebook · Purchasing Intern",
       "status": "empty",
-      "count": 0
+      "count": 0,
+      "received": 0,
+      "valid_links": 0
     },
     {
       "name": "Facebook · Supply Chain Intern",
       "status": "empty",
-      "count": 0
+      "count": 0,
+      "received": 0,
+      "valid_links": 0
     },
     {
       "name": "Facebook · Warehouse Intern",
       "status": "empty",
-      "count": 0
+      "count": 0,
+      "received": 0,
+      "valid_links": 0
     },
     {
       "name": "Facebook · Group tuyen dung Logistics",
       "status": "empty",
-      "count": 0
+      "count": 0,
+      "received": 0,
+      "valid_links": 0
     },
     {
       "name": "Facebook · Logistics Internship",
       "status": "empty",
-      "count": 0
+      "count": 0,
+      "received": 0,
+      "valid_links": 0
     },
     {
       "name": "Facebook · Logistics khong kinh nghiem",
       "status": "empty",
-      "count": 0
+      "count": 0,
+      "received": 0,
+      "valid_links": 0
     },
     {
       "name": "Facebook · Import Export Intern",
       "status": "empty",
-      "count": 0
+      "count": 0,
+      "received": 0,
+      "valid_links": 0
     },
     {
       "name": "Facebook · Operations Intern",
       "status": "empty",
-      "count": 0
+      "count": 0,
+      "received": 0,
+      "valid_links": 0
     },
     {
       "name": "Facebook · Forwarding Intern",
       "status": "empty",
-      "count": 0
+      "count": 0,
+      "received": 0,
+      "valid_links": 0
     },
     {
       "name": "Facebook · Thuc tap kho van",
       "status": "empty",
-      "count": 0
+      "count": 0,
+      "received": 0,
+      "valid_links": 0
     },
     {
       "name": "Facebook · Thuc tap thu mua",
       "status": "empty",
-      "count": 0
+      "count": 0,
+      "received": 0,
+      "valid_links": 0
     },
     {
       "name": "Facebook · Thuc tap hai quan",
       "status": "empty",
-      "count": 0
+      "count": 0,
+      "received": 0,
+      "valid_links": 0
     },
     {
       "name": "Facebook · Thuc tap sinh chuoi cung ung",
       "status": "empty",
-      "count": 0
+      "count": 0,
+      "received": 0,
+      "valid_links": 0
     },
     {
       "name": "Facebook · Tuyen dung Logistics tong quat",
       "status": "empty",
-      "count": 0
+      "count": 0,
+      "received": 0,
+      "valid_links": 0
     }
   ],
   "added": 0,
-  "updated_count": 0
+  "updated_count": 0,
+  "last_search_attempt": null,
+  "search_enabled": false,
+  "search_ran": false
 }
