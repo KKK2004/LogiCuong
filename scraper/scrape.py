@@ -9,7 +9,8 @@ Mỗi nguồn chạy độc lập: một trang lỗi hay đổi giao diện thì
 import json
 import os
 import hashlib
-from feeds import get_items
+import unicodedata
+from feeds import get_items, facebook_link
 import re
 import sys
 import time
@@ -167,8 +168,22 @@ def main():
             active += [{'kind':'google_alerts','name':'Facebook · '+name,'url':url} for url,name in {url:name for name,url in secret.items()}.items()]
         except (ValueError,TypeError):
             sys.exit('GOOGLE_ALERTS_FEEDS không đúng định dạng; kiểm tra Secret.')
+    status_path=ROOT/'data/status.json'
+    try: previous=json.loads(status_path.read_text(encoding='utf-8'))
+    except (OSError,ValueError): previous={}
+    last_search=previous.get('last_search_attempt')
+    search_enabled=bool(os.environ.get('BRAVE_SEARCH_API_KEY','').strip())
+    try: due=not last_search or NOW-datetime.fromisoformat(last_search)>=timedelta(hours=6)
+    except (ValueError,TypeError): due=True
+    if search_enabled and due:
+        last_search=NOW.isoformat(timespec='seconds')
+        active += [{'kind':'brave','name':'Facebook Search · '+name,'query':query} for name,query in [
+            ('Intern','site:facebook.com logistics intern Vietnam'),
+            ('Thực tập','site:facebook.com thực tập logistics tuyển dụng'),
+            ('XNK','site:facebook.com thực tập xuất nhập khẩu chứng từ'),
+            ('Supply chain','site:facebook.com supply chain intern Vietnam')]]
     statuses = []
-    by_url = {j.get("url"): j for j in jobs if j.get("url")}
+    by_url = {(facebook_link(j["url"]) or j["url"]): j for j in jobs if j.get("url")}
     by_name = {(j.get("title", "") + "|" + j.get("company", "")).lower(): j for j in jobs}
     today = NOW.strftime("%d/%m/%Y")
     added = updated = 0
@@ -176,19 +191,30 @@ def main():
 
     for src in active:
         try:
-            if src['kind'] in ('rss','greenhouse','lever','google_alerts'):
+            stats={}
+            if src['kind'] in ('rss','greenhouse','lever','google_alerts','brave'):
                 items = []
-                for it in get_items(src):
-                    if not LOGI.search(it['title']) or (SENIOR.search(it['title']) and not INTERN.search(it['title'])): continue
-                    if src['kind']=='google_alerts':
-                        if not re.search(r'tuyển|hiring|recruit|vacancy|job|intern|thực tập|trainee|fresher|ứng tuyển',it['title']+' '+it['note'],re.I): continue
-                    if INTERN.search(it['title']): it['type']='intern'
-                    elif re.search(r'\bfresher\b|entry.level|không yêu cầu kinh nghiệm|no experience|chưa có kinh nghiệm', it['title']+' '+it['note'], re.I): it['type']='fresher'
+                for it in get_items(src,stats):
+                    text=it['title']+' '+it['note']
+                    plain=unicodedata.normalize('NFD',text.lower()).replace('đ','d')
+                    plain=''.join(c for c in plain if not unicodedata.combining(c))
+                    relevant=LOGI.search(text) or re.search(r'logistic|xuat nhap khau|chung tu|hai quan|forward|freight|warehouse|kho van|thu mua|purchas|procure|supply chain|chuoi cung ung|van tai|dieu phoi|import|export|customs|inventory',plain)
+                    intern=INTERN.search(text) or re.search(r'thuc tap|\btts\b|intern|trainee',plain)
+                    entry=re.search(r'\bfresher\b|entry.level|khong (yeu cau )?kinh nghiem|no experience|chua co kinh nghiem',plain)
+                    if not relevant: continue
+                    if SENIOR.search(it['title']) and not (intern or entry): continue
+                    if intern: it['type']='intern'
+                    elif entry: it['type']='fresher'
                     else: continue
+                    if src['kind'] in ('google_alerts','brave'):
+                        if not re.search(r'tuyen|hiring|recruit|vacancy|job|intern|thuc tap|trainee|fresher|ung tuyen',plain): continue
+                        if re.search(r'\b(hcm|ho chi minh|sai gon)\b',plain): it['location']='TP. Hồ Chí Minh (cần kiểm tra)'
+                        it['linkType']='post'; it['verified']=False
                     items.append(it)
             else:
                 items = scrape(src)
-            statuses.append({'name':src['name'],'status':'ok' if items else 'empty','count':len(items)})
+                stats={'received':None,'valid_links':None}
+            statuses.append({'name':src['name'],'status':'ok' if items else 'empty','count':len(items),**stats})
             report.append(f"{src['name']}: {len(items)} tin")
         except Exception as e:  # nguồn lỗi thì bỏ qua, nguồn khác vẫn chạy
             statuses.append({"name":src["name"],"status":"error","count":0,"error":e.__class__.__name__})
@@ -242,7 +268,8 @@ def main():
     jobs = jobs
     removed = before - len(jobs)
 
-    (ROOT / 'data/status.json').write_text(json.dumps({'attempted':NOW.isoformat(timespec='seconds'),'sources':statuses,'added':added,'updated_count':updated},ensure_ascii=False,indent=2),encoding='utf-8')
+    status_path.write_text(json.dumps({'attempted':NOW.isoformat(timespec='seconds'),'sources':statuses,'added':added,'updated_count':updated,'last_search_attempt':last_search,'search_enabled':search_enabled,'search_ran':search_enabled and due},ensure_ascii=False,indent=2),encoding='utf-8')
+    print('\n'.join(report))
     if not any(x['status']=='ok' for x in statuses):
         print('No nonempty successful source; preserving jobs.json')
         return
