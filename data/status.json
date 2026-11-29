@@ -1,5 +1,5 @@
 {
-  "attempted": "2026-11-29T16:21:08+07:00",
+  "attempted": "2026-11-29T16:34:40+07:00",
   "sources": [
     {
       "name": "Facebook · Tuyen dung Logistics HCM",
@@ -58,6 +58,56 @@
     },
     {
       "name": "Facebook · Group tuyen dung Logistics",
+      "status": "empty",
+      "count": 0
+    },
+    {
+      "name": "Facebook · Logistics Internship",
+      "status": "empty",
+      "count": 0
+    },
+    {
+      "name": "Facebook · Logistics khong kinh nghiem",
+      "status": "empty",
+      "count": 0
+    },
+    {
+      "name": "Facebook · Import Export Intern",
+      "status": "empty",
+      "count": 0
+    },
+    {
+      "name": "Facebook · Operations Intern",
+      "status": "empty",
+      "count": 0
+    },
+    {
+      "name": "Facebook · Forwarding Intern",
+      "status": "empty",
+      "count": 0
+    },
+    {
+      "name": "Facebook · Thuc tap kho van",
+      "status": "empty",
+      "count": 0
+    },
+    {
+      "name": "Facebook · Thuc tap thu mua",
+      "status": "empty",
+      "count": 0
+    },
+    {
+      "name": "Facebook · Thuc tap hai quan",
+      "status": "empty",
+      "count": 0
+    },
+    {
+      "name": "Facebook · Thuc tap sinh chuoi cung ung",
+      "status": "empty",
+      "count": 0
+    },
+    {
+      "name": "Facebook · Tuyen dung Logistics tong quat",
       "status": "empty",
       "count": 0
     }
