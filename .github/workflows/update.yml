@@ -2,8 +2,8 @@ name: Quét tin thực tập
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
-  workflow_dispatch:
+    - cron: '7,37 * * * *'
+workflow_dispatch:
 
 permissions:
   contents: write
