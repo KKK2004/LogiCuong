@@ -20,6 +20,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install requests beautifulsoup4
+      - name: Kiểm tra bộ lọc Part-time
+        run: python parttime/test_scan.py
       - name: Quét Part-time Việt Nam
         env:
           GOOGLE_ALERTS_FEEDS: ${{ secrets.GOOGLE_ALERTS_FEEDS }}
