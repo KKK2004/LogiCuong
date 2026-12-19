@@ -13,7 +13,7 @@ function updateLabel(){
  $('postSalary').placeholder=({parttime:'Ví dụ: 30.000 đồng/giờ',intern:'Ví dụ: 3 triệu đồng/tháng',fresher:'Ví dụ: 10–12 triệu đồng/tháng',master:'Ví dụ: 25 triệu đồng/học kỳ'})[type]||'Ghi cả đơn vị tiền và kỳ tính';
  $('incomeRow').hidden=!['fresher','parttime'].includes(type);
  $('ptFields').hidden=type!=='parttime';
- for(const id of ['noDegree','noExperience'])$(id).required=type==='parttime';
+ for(const id of ['noDegree','noExperience'])$(id).required=false;
  $('awardRow').hidden=type!=='master';
 }
 $('postType').onchange=updateLabel;
@@ -48,8 +48,7 @@ f.onsubmit=e=>{e.preventDefault();let u;try{u=new URL(val('postUrl'));if(u.proto
  if(!val('postTitle')||!val('postType')){msg('Điền vị trí và chọn loại tin.');return}
  const pt=val('postType')==='parttime';
  if(pt&&!window.isLogisticsTitle(val('postTitle'))){msg('Hãy ghi rõ nghiệp vụ Logistics trong tên vị trí, ví dụ nhân viên kho hoặc giao nhận.');return}
- if(pt&&(! $('noDegree').checked||! $('noExperience').checked)){msg('Cần xác nhận cả hai điều kiện từ nguồn tuyển dụng.');return}
- const j={...(pt?{noDegree:true,noExperience:true,shift:val('shift')}:{}),id:'local-'+(crypto.randomUUID?crypto.randomUUID():Date.now()),title:val('postTitle'),company:val('postCompany'),location:val('postLocation'),[({parttime:'salary',intern:'allowance',fresher:'salary',master:'tuition'})[val('postType')]]:val('postSalary'),income:(pt||val('postType')==='fresher')?val('totalIncome'):'',scholarship:val('postType')==='master'?val('award'):'',deadline:val('postDeadline'),url,type:val('postType'),source:/^(?:[^.]+\.)?facebook\.com$|^fb\.watch$/i.test(u.hostname)?'Facebook (cá nhân)':'Nhập tay (cá nhân)',note:'Tin nhập thủ công, chưa xác minh.',added:new Date().toISOString()};
+ const j={...(pt?{noDegree:$('noDegree').checked,noExperience:$('noExperience').checked,shift:val('shift')}:{}),id:'local-'+(crypto.randomUUID?crypto.randomUUID():Date.now()),title:val('postTitle'),company:val('postCompany'),location:val('postLocation'),[({parttime:'salary',intern:'allowance',fresher:'salary',master:'tuition'})[val('postType')]]:val('postSalary'),income:(pt||val('postType')==='fresher')?val('totalIncome'):'',scholarship:val('postType')==='master'?val('award'):'',deadline:val('postDeadline'),url,type:val('postType'),source:/^(?:[^.]+\.)?facebook\.com$|^fb\.watch$/i.test(u.hostname)?'Facebook (cá nhân)':'Nhập tay (cá nhân)',note:'Tin nhập thủ công, chưa xác minh.',added:new Date().toISOString()};
  try{localStorage.setItem(key,JSON.stringify([...a,j]));f.reset();msg('Đã lưu trên trình duyệt này. Chưa đăng công khai.');window.dispatchEvent(new CustomEvent('lc-intake-change',{detail:{type:j.type}}));show()}catch{msg('Không thể lưu dữ liệu trên trình duyệt.')}
 };
 function show(){const a=window.LCIntake.read();$('localCount').textContent=`${a.length} tin riêng đã lưu`;const el=$('localItems');el.replaceChildren();for(const j of a){const row=document.createElement('div');row.className='tools';const label=document.createElement('span');label.textContent=j.title;const b=document.createElement('button');b.type='button';b.textContent='Xóa';b.onclick=()=>{if(!confirm('Xóa tin riêng này?'))return;localStorage.setItem(key,JSON.stringify(window.LCIntake.read().filter(x=>x.id!==j.id)));show();window.dispatchEvent(new Event('lc-intake-change'))};row.append(label,b);el.append(row)}}
