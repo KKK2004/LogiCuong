@@ -1,0 +1,97 @@
+{
+  "curated": [
+    {
+      "type": "parttime",
+      "id": "pt-urban-6885224",
+      "title": "Nhân viên phục vụ tại Mellow Beans Cafe",
+      "company": "Urban Bites",
+      "location": "Quận 3, TP. Hồ Chí Minh",
+      "salary": "27.000–29.000 đ/giờ",
+      "noDegree": true,
+      "noExperience": true,
+      "deadline": "2027-01-09",
+      "url": "https://vn.joboko.com/viec-lam-nhan-vien-phuc-vu-xvi6885224",
+      "source": "JobOKO",
+      "note": "Số 1 Công Trường Quốc Tế, phường Xuân Hòa. Tin nêu rõ không cần bằng cấp và nhận đào tạo người mới. Có hỗ trợ ăn ca và gửi xe. Hỏi trực tiếp về khung giờ.",
+      "added": "2026-12-20T03:00:00+07:00"
+    },
+    {
+      "type": "parttime",
+      "id": "pt-pasteur-6895302",
+      "title": "Nhân viên phục vụ bán thời gian",
+      "company": "Pasteur Street Craft Beer",
+      "location": "Quận 1, TP. Hồ Chí Minh",
+      "salary": "26,5–33 nghìn/giờ + phí phục vụ",
+      "deadline": "2027-01-17",
+      "url": "https://vn.joboko.com/viec-lam-nhan-vien-phuc-vu-full-time-part-time-xvi6895302",
+      "source": "JobOKO",
+      "note": "Có địa điểm ở 212 Đề Thám. Cần giao tiếp tiếng Anh cơ bản. Đơn vị tiền ở tiêu đề và mô tả không thống nhất, hãy xác nhận trực tiếp mức trả và điều kiện tuyển.",
+      "added": "2026-12-20T03:00:00+07:00"
+    },
+    {
+      "type": "parttime",
+      "id": "pt-snap-6771471",
+      "title": "Nhân viên phục vụ tại The Snap Cafe",
+      "company": "Banyan Tree Cafe",
+      "location": "An Khánh, TP. Hồ Chí Minh",
+      "shift": "Xoay ca ngày và đêm",
+      "deadline": "2027-01-01",
+      "url": "https://vn.joboko.com/viec-lam-nhan-vien-phuc-vu-full-time-part-time-nha-hang-the-snap-cafe-xvi6771471",
+      "source": "JobOKO",
+      "note": "32 Trần Ngọc Diện. Kinh nghiệm nhà hàng và giao tiếp tiếng Anh là lợi thế. Hỏi lại yêu cầu bằng cấp, lịch và mức trả riêng cho ca bán thời gian.",
+      "added": "2026-12-20T03:00:00+07:00"
+    },
+    {
+      "id": "pt-homex-6865081",
+      "title": "Chăm sóc khách hàng bán thời gian",
+      "company": "Homex Holdings",
+      "location": "TP. Hồ Chí Minh",
+      "type": "parttime",
+      "noExperience": true,
+      "deadline": "2027-01-01",
+      "added": "2026-12-20T03:00:00+07:00",
+      "source": "JobOKO",
+      "url": "https://vn.joboko.com/viec-lam-nhan-vien-full-part-time-cham-soc-khach-hang-xvi6865081",
+      "note": "Nhận người mới từ 18 đến 30 tuổi. Tin chỉ miễn bằng chuyên ngành. Cần hỏi về bằng cấp tối thiểu, lương và ca áp dụng riêng cho người làm bán thời gian."
+    }
+  ],
+  "automatic": [
+    {
+      "id": "sr-HMGroup-744000167480699",
+      "board": "HMGroup",
+      "type": "parttime",
+      "title": "Part Time Sales Advisor (Parc Mall, HCM)",
+      "company": "H&M Group",
+      "location": "TP. Hồ Chí Minh",
+      "url": "https://jobs.smartrecruiters.com/HMGroup/744000167480699-part-time-sales-advisor-parc-mall-hcm-",
+      "deadline": "2026-12-21",
+      "added": "2026-12-16T17:01:58.277Z",
+      "source": "SmartRecruiters · H&M Group",
+      "note": "Tin từ trang tuyển dụng của doanh nghiệp. Kiểm tra yêu cầu bằng cấp, kinh nghiệm và lịch làm trước khi ứng tuyển.",
+      "checked": "2026-12-20"
+    }
+  ],
+  "attempted": "2026-12-20T03:20+07:00",
+  "sources": [
+    {
+      "board": "HMGroup",
+      "status": "ok",
+      "count": 1
+    },
+    {
+      "board": "Eurofins",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "board": "AccorHotel",
+      "status": "ok",
+      "count": 0
+    },
+    {
+      "board": "BoschGroup",
+      "status": "ok",
+      "count": 0
+    }
+  ]
+}

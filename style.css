@@ -103,3 +103,7 @@ textarea{height:110px}
 #ptPanel a:hover{background:#dcecff}
 #ptFields{grid-column:1/-1;margin:14px 0 0}
 @media(max-width:760px){.tabs{flex-wrap:wrap;gap:0 17px}.tab{padding:10px 0}.tab b{margin-left:4px}}
+#ptModes button[aria-pressed=true]{background:#085ec9;color:white;border-color:#085ec9}
+.tags .pending{background:#fff1d7;color:#814307}
+.tags .valid{background:#ddf7ed;color:#096248}
+#ptPanel #ptStatus{margin-top:14px;font-size:.89rem}
