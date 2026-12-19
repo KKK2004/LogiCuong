@@ -51,7 +51,7 @@
     }
   ],
   "automatic": [],
-  "attempted": "2026-12-20T03:32+07:00",
+  "attempted": "2026-12-20T04:32+07:00",
   "sources": [
     {
       "board": "Expeditors",
@@ -73,5 +73,12 @@
       "status": "ok",
       "count": 0
     }
-  ]
+  ],
+  "facebook": [],
+  "fbStatus": {
+    "feeds": 42,
+    "received": 0,
+    "matched": 0,
+    "errors": 0
+  }
 }
