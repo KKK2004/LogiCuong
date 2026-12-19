@@ -107,3 +107,9 @@ textarea{height:110px}
 .tags .pending{background:#fff1d7;color:#814307}
 .tags .valid{background:#ddf7ed;color:#096248}
 #ptPanel #ptStatus{margin-top:14px;font-size:.89rem}
+#feedStats{overflow:auto;max-height:340px;margin-top:16px;border-radius:8px;background:white;padding:12px}
+#feedStats table{border-collapse:collapse;width:100%;font-size:.9rem;text-align:left;min-width:540px}
+#feedStats th,#feedStats td{border-bottom:1px solid #dbe8f5;padding:8px 10px}
+#feedStats th{background:#e7f3ff;position:sticky;top:0}
+#feedStats tr:nth-child(even){background:#f7faff}
+#ptPanel .hasMoney{margin:3px 12px 3px 0}

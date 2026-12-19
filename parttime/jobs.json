@@ -1,6 +1,23 @@
 {
   "curated": [
     {
+      "type": "parttime",
+      "id": "pt-88mobile-pn",
+      "title": "Sinh viên làm kho bán thời gian",
+      "company": "88Mobile",
+      "location": "Phú Nhuận, TP. Hồ Chí Minh",
+      "salary": "28.000 đ/giờ chính thức · 20.000 đ/giờ trong 2 tuần thử việc",
+      "shift": "8h–12h hoặc 13h–17h, thứ Hai đến thứ Bảy",
+      "restriction": "Tối thiểu 4 ca/tuần",
+      "deadline": "2027-01-09",
+      "noDegree": true,
+      "noExperience": true,
+      "added": "2026-12-20T04:37:25+07:00",
+      "source": "123job",
+      "url": "https://123job.vn/viec-lam/tuyen-sinh-vien-part-time-kho-phu-nhuan-28000dgio-yreJkkR6qz",
+      "note": "Soạn đơn, đóng gói, dán tem, kiểm hàng hoàn và đếm hàng nhập. Đăng ký ca theo tuần. Thưởng theo hiệu suất và chuyên cần."
+    },
+    {
       "id": "pt-katinat-bt",
       "type": "parttime",
       "title": "Cộng tác viên kho thương mại điện tử",
@@ -51,34 +68,106 @@
     }
   ],
   "automatic": [],
-  "attempted": "2026-12-20T04:32+07:00",
+  "attempted": "2026-12-20T04:37+07:00",
   "sources": [
     {
       "board": "Expeditors",
+      "at": "2026-12-20T04:36+07:00",
       "status": "ok",
-      "count": 0
+      "count": 0,
+      "received": 14,
+      "excluded": {
+        "schedule": 6,
+        "industry": 8
+      }
     },
     {
       "board": "BoschGroup",
+      "at": "2026-12-20T04:36+07:00",
       "status": "ok",
-      "count": 0
+      "count": 0,
+      "received": 204,
+      "excluded": {
+        "industry": 201,
+        "schedule": 3
+      }
     },
     {
       "board": "HMGroup",
+      "at": "2026-12-20T04:36+07:00",
       "status": "ok",
-      "count": 0
+      "count": 0,
+      "received": 20,
+      "excluded": {
+        "industry": 20
+      }
     },
     {
       "board": "AccorHotel",
+      "at": "2026-12-20T04:36+07:00",
       "status": "ok",
-      "count": 0
+      "count": 0,
+      "received": 127,
+      "excluded": {
+        "industry": 126,
+        "schedule": 1
+      }
+    },
+    {
+      "board": "Lever · Ninja Van",
+      "at": "2026-12-20T04:36+07:00",
+      "status": "ok",
+      "count": 0,
+      "received": 121,
+      "excluded": {
+        "industry": 107,
+        "region": 14
+      }
+    },
+    {
+      "board": "Lever · Lalamove",
+      "at": "2026-12-20T04:36+07:00",
+      "status": "ok",
+      "count": 0,
+      "received": 136,
+      "excluded": {
+        "industry": 135,
+        "region": 1
+      }
+    },
+    {
+      "board": "Greenhouse · Flexport",
+      "at": "2026-12-20T04:36+07:00",
+      "status": "ok",
+      "count": 0,
+      "received": 226,
+      "excluded": {
+        "industry": 208,
+        "region": 17,
+        "schedule": 1
+      }
+    },
+    {
+      "board": "Greenhouse · Peak Design",
+      "at": "2026-12-20T04:36+07:00",
+      "status": "ok",
+      "count": 0,
+      "received": 4,
+      "excluded": {
+        "schedule": 1,
+        "industry": 3
+      }
+    },
+    {
+      "board": "We Work Remotely",
+      "at": "2026-12-20T04:37+07:00",
+      "status": "ok",
+      "count": 0,
+      "received": 100,
+      "excluded": {
+        "region": 46,
+        "industry": 54
+      }
     }
-  ],
-  "facebook": [],
-  "fbStatus": {
-    "feeds": 42,
-    "received": 0,
-    "matched": 0,
-    "errors": 0
-  }
+  ]
 }
