@@ -5,9 +5,10 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 FILE=Path(__file__).with_name('jobs.json')
-BOARDS=['HMGroup','Eurofins','AccorHotel','BoschGroup']
+BOARDS=['Expeditors','BoschGroup','HMGroup','AccorHotel']
 NOW=datetime.now(timezone(timedelta(hours=7)))
 PT=re.compile(r'\bpart[\s-]*time\b|bán thời gian',re.I)
+LOGISTICS=re.compile(r'\b(?:logistics?|warehouse|inventory|supply chain|fulfill?ment|shipping|freight|forwarding|forwarder|packer|picker|dispatch|courier|delivery driver|procurement|purchasing|export|import|customs|stockroom|kho|kiểm kê|soạn hàng|đóng gói|phân loại hàng|phân loại bưu kiện|xử lý đơn hàng|vận đơn|xuất nhập khẩu|xuất khẩu|nhập khẩu|xnk|hải quan|giao nhận|giao hàng|vận tải|vận chuyển|điều phối đơn|điều phối xe|điều phối giao|thu mua|mua hàng|chuỗi cung ứng)\b',re.I)
 def fetch(url):
     req=urllib.request.Request(url,headers={'User-Agent':'LogiCuong/4.0 public posting reader'})
     with urllib.request.urlopen(req,timeout=15) as r:
@@ -15,6 +16,7 @@ def fetch(url):
 
 def parse(d,board):
     title=d['name'].strip()
+    if not LOGISTICS.search(title):return
     loc=d['location']
     if not d.get('active',True) or loc.get('country','').lower()!='vn':return
     if not PT.search(title+' '+str(d.get('typeOfEmployment'))):return
@@ -48,6 +50,7 @@ def scan(board):
         result=fetch(base+'?country=vn&limit=100'+('&offset='+str(offset) if offset else ''))
         rows=result['content']
         for j in rows:
+            if not LOGISTICS.search(j['name']):continue
             if not PT.search(j['name']+' '+str(j.get('typeOfEmployment'))):continue
             if not str(j['id']).isdigit():continue
             job=parse(fetch(base+'/'+str(j['id'])),board)
@@ -68,7 +71,7 @@ def main():
         except Exception as e:
             status='error'
             print(board,type(e).__name__,str(e)[:120])
-            rows=[j for j in old if j['board']==board and j['checked']>=(NOW-timedelta(days=7)).date().isoformat()]
+            rows=[j for j in old if LOGISTICS.search(j['title']) and j['board']==board and j['checked']>=(NOW-timedelta(days=7)).date().isoformat()]
         current.extend(rows)
         log.append(dict(board=board,status=status,count=len(rows)))
         print(board,status,len(rows))
