@@ -21,6 +21,9 @@ jobs:
           python-version: '3.12'
       - run: pip install requests beautifulsoup4
       - name: Quét Part-time Việt Nam
+        env:
+          GOOGLE_ALERTS_FEEDS: ${{ secrets.GOOGLE_ALERTS_FEEDS }}
+          PARTTIME_ALERTS_FEEDS: ${{ secrets.PARTTIME_ALERTS_FEEDS }}
         run: python parttime/scan.py
       - name: Quét nguồn tuyển dụng
         continue-on-error: true
