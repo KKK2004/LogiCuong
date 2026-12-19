@@ -68,11 +68,11 @@
     }
   ],
   "automatic": [],
-  "attempted": "2026-12-20T04:37+07:00",
+  "attempted": "2026-12-20T05:02+07:00",
   "sources": [
     {
       "board": "Expeditors",
-      "at": "2026-12-20T04:36+07:00",
+      "at": "2026-12-20T05:02+07:00",
       "status": "ok",
       "count": 0,
       "received": 14,
@@ -83,7 +83,7 @@
     },
     {
       "board": "BoschGroup",
-      "at": "2026-12-20T04:36+07:00",
+      "at": "2026-12-20T05:02+07:00",
       "status": "ok",
       "count": 0,
       "received": 204,
@@ -94,7 +94,7 @@
     },
     {
       "board": "HMGroup",
-      "at": "2026-12-20T04:36+07:00",
+      "at": "2026-12-20T05:02+07:00",
       "status": "ok",
       "count": 0,
       "received": 20,
@@ -104,7 +104,7 @@
     },
     {
       "board": "AccorHotel",
-      "at": "2026-12-20T04:36+07:00",
+      "at": "2026-12-20T05:02+07:00",
       "status": "ok",
       "count": 0,
       "received": 127,
@@ -115,7 +115,7 @@
     },
     {
       "board": "Lever · Ninja Van",
-      "at": "2026-12-20T04:36+07:00",
+      "at": "2026-12-20T05:02+07:00",
       "status": "ok",
       "count": 0,
       "received": 121,
@@ -126,7 +126,7 @@
     },
     {
       "board": "Lever · Lalamove",
-      "at": "2026-12-20T04:36+07:00",
+      "at": "2026-12-20T05:02+07:00",
       "status": "ok",
       "count": 0,
       "received": 136,
@@ -137,7 +137,7 @@
     },
     {
       "board": "Greenhouse · Flexport",
-      "at": "2026-12-20T04:36+07:00",
+      "at": "2026-12-20T05:02+07:00",
       "status": "ok",
       "count": 0,
       "received": 226,
@@ -149,7 +149,7 @@
     },
     {
       "board": "Greenhouse · Peak Design",
-      "at": "2026-12-20T04:36+07:00",
+      "at": "2026-12-20T05:02+07:00",
       "status": "ok",
       "count": 0,
       "received": 4,
@@ -167,7 +167,311 @@
       "excluded": {
         "region": 46,
         "industry": 54
-      }
+      },
+      "cached": true
     }
-  ]
+  ],
+  "facebook": [],
+  "fbStatus": {
+    "feeds": 42,
+    "received": 0,
+    "matched": 0,
+    "errors": 0,
+    "reports": [
+      {
+        "board": "PT 01",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "PT 02",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "PT 03",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "PT 04",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "PT 05",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "PT 06",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "PT 07",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "PT 08",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "PT 09",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "PT 10",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "PT 11",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "PT 12",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "PT 13",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "PT 14",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "PT 15",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "PT 16",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "PT 17",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "PT 18",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "PT 19",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "PT 20",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "RSS 01",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "RSS 02",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "RSS 03",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "RSS 04",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "RSS 05",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "RSS 06",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "RSS 07",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "RSS 08",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "RSS 09",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "RSS 10",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "RSS 11",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "RSS 12",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "RSS 13",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "RSS 14",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "RSS 15",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "RSS 16",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "RSS 17",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "RSS 18",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "RSS 19",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "RSS 20",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "RSS 21",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      },
+      {
+        "board": "RSS 22",
+        "received": 0,
+        "count": 0,
+        "status": "ok",
+        "excluded": {}
+      }
+    ]
+  }
 }
