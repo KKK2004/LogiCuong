@@ -1,4 +1,4 @@
-name: Quét tin thực tập
+name: LogiCuong - Quét việc làm và Part-time
 on:
   schedule:
     - cron: '7,37 * * * *'
@@ -20,7 +20,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install requests beautifulsoup4
+      - name: Quét Part-time Việt Nam
+        run: python parttime/scan.py
       - name: Quét nguồn tuyển dụng
+        continue-on-error: true
         env:
           GOOGLE_ALERTS_FEEDS: ${{ secrets.GOOGLE_ALERTS_FEEDS }}
           BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
@@ -29,12 +32,13 @@ jobs:
         run: |
           git config user.name "bang-tin-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/jobs.json data/status.json
-          git diff --cached --quiet || (git commit -m "Cập nhật tin thực tập $(TZ=Asia/Ho_Chi_Minh date '+%d/%m %H:%M')" && git push)
+          git add data/jobs.json data/status.json parttime/jobs.json
+          git diff --cached --quiet || (git commit -m "Cập nhật việc làm $(TZ=Asia/Ho_Chi_Minh date '+%d/%m %H:%M')" && git push)
       - name: Chuẩn bị website
         run: |
-          mkdir -p _site/data
-          cp index.html config.js intake.js _site/
+          mkdir -p _site/data _site/parttime
+          cp parttime/jobs.json _site/parttime/
+          cp index.html config.js intake.js style.css port.svg _site/
           cp data/jobs.json data/status.json _site/data/
       - uses: actions/upload-pages-artifact@v4
         with:
