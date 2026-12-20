@@ -13,25 +13,34 @@
 .today{position:absolute;bottom:0;top:0;border-left:2px dashed var(--yel)}</style><script src="config.js"></script>
 <script src="intake.js?v=7" defer></script>
 <style>.intake-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.intake-grid label,.intake-wide{display:grid;gap:5px}.intake-grid input,.intake-grid select,.intake-wide textarea,.intake-wide input{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--line,#888);border-radius:8px;background:var(--card);color:inherit}.intake-wide textarea{min-height:130px;resize:vertical}.intake-wide{margin:12px 0}</style>
-</head>
+<style>
+#ptPanel{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:18px;padding:14px 18px}
+#ptPanel[hidden]{display:none}
+#ptPanel #ptModes{margin:0;gap:6px}
+#ptPanel #ptModes button{padding:7px 12px}
+#ptPanel .ptExtras{width:100%;padding:0;margin:0}
+#ptPanel .ptExtras summary{position:static;font-size:.92rem}
+#sort{max-width:55%}
+@media(max-width:600px){#ptPanel #ptModes button{font-size:.85rem;padding:6px}#ptPanel{padding:12px}}
+</style></head>
 <body><a class="skiplink" href="#opportunities">Đến danh sách cơ hội</a>
 
 <header><nav class="wrap"><a class="logo" href="#"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#0964da"/><path d="M8 16L20 9L32 16V27L20 34L8 27ZM8 16L20 23L32 16M20 23V34M14 13L26 20" stroke="white" stroke-width="2.5"/></svg>Logi<span>Cuong</span></a>
 <a class="current" href="#opportunities">Tìm cơ hội</a><a href="#tracker">Hồ sơ của tôi</a><a href="#calendar">Lịch hạn nộp</a><a href="#resources">Nguồn tin</a>
 <button id="saved"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3H18V21L12 17L6 21Z"/></svg>Đã lưu <b id="sMine">0</b></button><a class="btn" href="#intake">＋ Nhập tin</a></nav></header>
-<div class="hero"><div class="wrap"><h1>Tìm cơ hội trong<br>ngành <em>Logistics</em></h1><p>Thực tập, việc làm part-time, việc làm cho người mới và thạc sĩ.</p>
+<div class="hero"><div class="wrap"><h1>Tìm cơ hội trong<br>ngành <em>Logistics</em></h1><p>Ưu tiên việc làm bán thời gian ngành Logistics tại TP.HCM.</p>
 <form id="find"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 16L22 22M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10"/></svg><input id="q" type="search" placeholder="Tìm vị trí, công ty, từ khoá…" aria-label="Tìm kiếm">
     <i></i><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10Q20 15 12 22Q4 15 4 10A8 8 0 1 1 20 10M15 10A3 3 0 1 1 9 10A3 3 0 1 1 15 10"/></svg><select id="loc" aria-label="Khu vực"><option value="">Mọi khu vực</option></select><button class="btn">Tìm kiếm</button></form></div></div>
 <main class="wrap" id="opportunities">
 <div class="tabs" id="tabs" role="tablist"></div>
 <section id="ptPanel" hidden><strong>Việc làm bán thời gian ngành Logistics</strong>
-<p>“Đã xác nhận” nghĩa là tin tuyển dụng không đòi bằng tốt nghiệp và nhận người mới. Một số vị trí dành riêng cho sinh viên. Với tin “Cần kiểm tra”, hãy hỏi nhà tuyển dụng trước khi ứng tuyển.</p>
 <div class="tools" id="ptModes"><button data-mode="all">Tất cả</button><button data-mode="yes">Đã xác nhận</button><button data-mode="check">Cần kiểm tra</button></div>
-<div class="tools"><label class="hasMoney"><input type="checkbox" id="fbOnly"> Chỉ tin Facebook</label><span id="fbStatus" role="status">Đang kiểm tra nguồn Facebook…</span></div><div class="tools"><label class="hasMoney"><input id="ptLocal" type="checkbox"> Chỉ TP.HCM</label><label class="hasMoney"><input id="ptExp" type="checkbox"> Nhận người chưa có kinh nghiệm</label><label class="hasMoney"><input id="ptDegree" type="checkbox"> Không cần bằng cấp</label></div><p id="ptStatus" role="status">Đang tải tin…</p><div class="tools"><button type="button" id="feedToggle" aria-expanded="false" aria-controls="feedStats">Xem kết quả quét</button><a id="fbSearch" target="_blank" rel="noopener noreferrer">Tìm trên Facebook</a><a id="ptSearch" target="_blank" rel="noopener">Tìm trên Google</a><a id="ptHcm" target="_blank" rel="noopener">Tìm tại TP.HCM</a><a href="#intake" id="ptAdd">Nhập tin part-time</a></div><div id="feedStats" hidden></div></section><div class="layout"><aside><div class="row"><strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7H6M10 7H22M2 17H14M18 17H22M10 7A2 2 0 1 1 6 7A2 2 0 1 1 10 7M18 17A2 2 0 1 1 14 17A2 2 0 1 1 18 17"/></svg>Bộ lọc</strong><button id="reset">Xóa lọc</button></div><div class="filters"><h4>Lĩnh vực</h4><div id="areas"></div><h4>Thu nhập và học phí</h4><label class="hasMoney"><input id="hasMoney" type="checkbox"> Có ghi mức tiền cụ thể</label><h4>Hạn nộp</h4><select id="st" aria-label="Trạng thái">
+<details class="ptExtras"><summary>Bộ lọc, nguồn tin và kết quả quét</summary><p>“Đã xác nhận” nghĩa là tin tuyển dụng không đòi bằng tốt nghiệp và nhận người mới. Một số vị trí dành riêng cho sinh viên. Với tin “Cần kiểm tra”, hãy hỏi nhà tuyển dụng trước khi ứng tuyển.</p>
+<div class="tools"><label class="hasMoney"><input type="checkbox" id="fbOnly"> Chỉ tin Facebook</label><span id="fbStatus" role="status">Đang kiểm tra nguồn Facebook…</span></div><div class="tools"><label class="hasMoney"><input id="ptLocal" type="checkbox"> Chỉ TP.HCM</label><label class="hasMoney"><input id="ptExp" type="checkbox"> Nhận người chưa có kinh nghiệm</label><label class="hasMoney"><input id="ptDegree" type="checkbox"> Không cần bằng cấp</label></div><p id="ptStatus" role="status">Đang tải tin…</p><div class="tools"><button type="button" id="feedToggle" aria-expanded="false" aria-controls="feedStats">Xem kết quả quét</button><a id="fbSearch" target="_blank" rel="noopener noreferrer">Tìm trên Facebook</a><a id="ptSearch" target="_blank" rel="noopener">Tìm trên Google</a><a id="ptHcm" target="_blank" rel="noopener">Tìm tại TP.HCM</a><a href="#intake" id="ptAdd">Nhập tin part-time</a></div><div id="feedStats" hidden></div></details></section><div class="layout"><aside><div class="row"><strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7H6M10 7H22M2 17H14M18 17H22M10 7A2 2 0 1 1 6 7A2 2 0 1 1 10 7M18 17A2 2 0 1 1 14 17A2 2 0 1 1 18 17"/></svg>Bộ lọc</strong><button id="reset">Xóa lọc</button></div><div class="filters"><h4>Lĩnh vực</h4><div id="areas"></div><h4>Thu nhập và học phí</h4><label class="hasMoney"><input id="hasMoney" type="checkbox"> Có ghi mức tiền cụ thể</label><h4>Hạn nộp</h4><select id="st" aria-label="Trạng thái">
       <option value="open">Còn hạn + chưa rõ hạn</option><option value="new">Tin mới 3 ngày qua</option><option value="urg">Sắp hết hạn</option>
       <option value="mine">Tôi đang theo dõi</option><option value="exp">Đã hết hạn</option><option value="all">Tất cả</option>
     </select><h4>Nguồn tin</h4><select id="source" aria-label="Nguồn tin"><option value="">Mọi nguồn tin</option></select><select id="quality" aria-label="Loại liên kết"><option value="">Mọi loại liên kết</option><option value="direct">Link tin riêng</option><option value="list">Link danh sách</option></select><button id="hcm">TP. Hồ Chí Minh</button></div></aside>
-<div><div class="row results"><strong id="resultCount" aria-live="polite"></strong><select id="sort" aria-label="Sắp xếp"><option value="near" hidden>Ưu tiên TP.HCM</option><option value="deadline">Hạn nộp gần nhất</option><option value="added">Mới thêm nhất</option><option value="match">Ưu tiên thực tập TP.HCM</option></select></div>
+<div><div class="row results"><strong id="resultCount" aria-live="polite"></strong><select id="sort" aria-label="Sắp xếp"><option value="near" selected>Part-time · TP.HCM</option><option value="deadline">Hạn nộp gần nhất</option><option value="added">Mới thêm nhất</option><option value="match">Ưu tiên thực tập TP.HCM</option></select></div>
 <div id="list"></div><div id="pager"></div><div class="tools"><button id="refresh">Tải lại</button><button id="export">Xuất CSV</button><span id="liveTxt"></span></div></div></div></main>
 <div hidden><span id="siteTitle"></span><span id="dot"></span><span id="sOpen"></span><span id="sNew"></span><span id="sUrg"></span><button id="theme"></button><div id="formBox"></div></div>
 <section class="band" id="tracker"><div class="wrap"><h2>Tiến độ ứng tuyển của tôi</h2><p class="quality">Lưu trên thiết bị này. Bấm vào từng giai đoạn để lọc danh sách.</p><div class="pipeline" id="pipeline"></div><div class="tools"><button id="backup">Sao lưu hồ sơ</button><button id="restore">Khôi phục hồ sơ</button><input id="restoreFile" type="file" accept="application/json,.json" hidden></div></div></section><section class="band" id="calendar"><div class="wrap">
@@ -72,10 +81,10 @@ const AREAS=[
  {k:'mua',n:'Mua hàng',w:['mua hàng','thu mua','purchasing','procurement','cung ứng']},
  {k:'scm',n:'Chuỗi cung ứng',w:['supply chain','chuỗi cung ứng','planning','kế hoạch','demand','đơn hàng','order']},
  {k:'vt',n:'Vận tải & điều phối',w:['vận tải','điều phối','transport','customer service','cs)','delivery','air','e-commerce','ecom','trucking','operation']}];
-const TYPES=[{k:'all',n:'Tất cả'},{k:'intern',n:'Thực tập'},{k:'parttime',n:'Part-time Logistics'},{k:'fresher',n:'Việc làm cho người mới'},{k:'master',n:'Thạc sĩ'}];
+const TYPES=[{k:'parttime',n:'Part-time Logistics'},{k:'all',n:'Tất cả'},{k:'intern',n:'Thực tập'},{k:'fresher',n:'Việc làm cho người mới'},{k:'master',n:'Thạc sĩ'}];
 const typeOf=j=>['intern','parttime','fresher','master'].includes(j.type)?j.type:'intern';
 const STATUS=[['','Chưa theo dõi'],['like','Quan tâm'],['sent','Đã nộp'],['iv','Phỏng vấn'],['pass','Đậu'],['skip','Bỏ qua']];
-const S={base:[],extra:[],jobs:[],track:{},type:'all',q:'',area:'',loc:'',st:'open',sort:'deadline',updated:null};
+const S={base:[],extra:[],jobs:[],track:{},type:'parttime',q:'',area:'',loc:'',st:'open',sort:'near',updated:null};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>/^https:\/\//i.test(String(u||'').trim())?String(u).trim():'';
@@ -104,11 +113,62 @@ const confirmed=x=>/^(true|1|có|yes|x|đúng)$/i.test(String(x).trim());
 window.isLogisticsTitle=title=>/(?<![\p{L}\p{N}])(?:logistics?|warehouse|inventory|supply chain|fulfill?ment|shipping|freight|forwarding|forwarder|packer|picker|dispatch|courier|delivery driver|procurement|purchasing|export|import|customs|stockroom|kho|kiểm kê|soạn hàng|đóng gói|phân loại hàng|phân loại bưu kiện|xử lý đơn hàng|vận đơn|xuất nhập khẩu|xuất khẩu|nhập khẩu|xnk|hải quan|giao nhận|giao hàng|vận tải|vận chuyển|điều phối đơn|điều phối xe|điều phối giao|thu mua|mua hàng|chuỗi cung ứng)(?![\p{L}\p{N}])/iu.test(String(title||'').normalize('NFC'));
 const verified=j=>confirmed(j.noDegree)&&confirmed(j.noExperience);
 const condition=j=>[verified(j)?'Không cần bằng cấp và kinh nghiệm':confirmed(j.noExperience)?'Không cần kinh nghiệm, cần hỏi về bằng cấp':'Cần kiểm tra yêu cầu bằng cấp hoặc kinh nghiệm',j.restriction].filter(Boolean).join(' · ');
+const extraPartTime=[
+  {
+    "id": "pt-gdsg",
+    "title": "Soạn và đóng gói đơn hàng thương mại điện tử",
+    "company": "Gia Dụng Sài Gòn",
+    "location": "TP. Hồ Chí Minh",
+    "type": "parttime",
+    "shift": "9h–13h hoặc 13h30–17h30",
+    "deadline": "2027-01-12",
+    "salary": "",
+    "restriction": "Nam sinh năm 2002–2006 · Có laptop · Tối thiểu 3 ngày/tuần",
+    "note": "Lấy hàng, đóng gói và cập nhật thông tin sản phẩm trên sàn. Ưu tiên người ở Gò Vấp, Phú Nhuận, Quận 12 hoặc Thủ Đức. Hỏi lại địa chỉ kho và lương riêng cho ca bán thời gian.",
+    "url": "https://123job.vn/viec-lam/sinh-vien-lam-them-dong-goi-hang-part-time-yreJ5g66qz",
+    "source": "123job",
+    "added": "2026-12-20T09:35:00+07:00",
+    "noExperience": true,
+    "noDegree": true
+  },
+  {
+    "id": "pt-kitawa",
+    "title": "Phụ kho và hỗ trợ kỹ thuật",
+    "company": "Kitawa",
+    "location": "Bình Thạnh, TP. Hồ Chí Minh",
+    "type": "parttime",
+    "shift": "8h–12h hoặc 13h30–17h30",
+    "deadline": "2027-01-09",
+    "salary": "30.000–45.000 đ/giờ",
+    "restriction": "Nam · Tối thiểu 6 ca/tuần",
+    "note": "44 Đặng Thùy Trâm, Bình Lợi Trung. Đóng gói và hỗ trợ sửa đèn cơ bản. Nhận đào tạo người mới. Hỏi lại về bằng cấp.",
+    "url": "https://vn.joboko.com/viec-lam-part-time-phu-kho-ky-thuat-xvi6885112",
+    "source": "JobOKO",
+    "added": "2026-12-20T09:35:00+07:00",
+    "noExperience": true
+  },
+  {
+    "id": "pt-tinnha",
+    "title": "Nhân viên kho bán thời gian",
+    "company": "Tín Nha",
+    "location": "Thủ Đức, TP. Hồ Chí Minh",
+    "type": "parttime",
+    "shift": "Tự đăng ký thời gian",
+    "deadline": "2027-01-07",
+    "salary": "25.000 đ/giờ",
+    "restriction": "Nhận sinh viên tìm nơi thực tập hoặc đang chờ bằng",
+    "note": "Kiểm hàng, sắp xếp, in mã, dán tem và đóng gói. Có hỗ trợ dấu thực tập. Cần xác nhận kinh nghiệm và địa chỉ kho cụ thể.",
+    "url": "https://123job.vn/viec-lam/kho-part-time-A9V8ZJkWqn",
+    "source": "123job",
+    "added": "2026-12-20T09:35:00+07:00",
+    "noDegree": true
+  }
+];
 let ptJobs=[],ptMode='all';
 $('ptModes').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;ptMode=b.dataset.mode;S.page=1;renderList()};
 function priority(j){
  const t=norm(j.location+' '+j.title);
- return (verified(j)?10:0)+(/ho chi minh|hcm|sai gon/.test(t)?3:0)+(/binh thanh|go vap|phu nhuan|quan [13]\b/.test(t)?1:0)
+ return (j.type==='parttime'?100:0)+(verified(j)?10:confirmed(j.noExperience)?4:0)+(/ho chi minh|hcm|sai gon/.test(t)?20:0)+(/binh thanh|go vap|phu nhuan|quan [13]\b/.test(t)?1:0)
 }
 $('feedToggle').onclick=()=>{const box=$('feedStats');box.hidden=!box.hidden;$('feedToggle').setAttribute('aria-expanded',String(!box.hidden));$('feedToggle').textContent=box.hidden?'Xem kết quả quét':'Ẩn kết quả quét'};
 function sourceReport(data){
@@ -129,7 +189,7 @@ async function loadPT(){
  $('ptStatus').textContent=(d.attempted?'Lần quét gần nhất '+new Date(d.attempted).toLocaleString('vi-VN')+' · '+(logs.length-failed.length)+'/'+logs.length+' nguồn tự động phản hồi. ':'Chưa có kết quả quét tự động. ')+(failed.length?'Lỗi '+failed.join(', ')+'. Có thể đang hiển thị dữ liệu cũ. ':'')+'Tin 123job và JobOKO được tổng hợp thủ công. Bộ quét chỉ tự đưa tin mới vào nhóm Cần kiểm tra.';
  }catch{$('fbStatus').textContent='Không đọc được dữ liệu Facebook.';$('ptStatus').textContent='Không tải được parttime/jobs.json. Kiểm tra thư mục parttime trên GitHub.'}
 }
-function merge(){const seen=new Set(),out=[];for(const j of [...ptJobs,...S.base,...S.extra,...(window.LCIntake?.read()||[])]){if(j.type==='parttime'&&!j.logisticsMatch&&!window.isLogisticsTitle(j.title))continue;const k=(j.type==='parttime'||j.linkType==='post')&&j.url?j.url:(j.title+'|'+(j.company||'')+'|'+(j.location||'')).toLowerCase().replace(/\s+/g,' ');const unique=j.linkType==='post'?k:(j.type==='parttime'?'pt:':'')+k;if(seen.has(unique))continue;seen.add(unique);out.push(j)}S.jobs=out}
+function merge(){const seen=new Set(),out=[];for(const j of [...ptJobs,...extraPartTime,...S.base,...S.extra,...(window.LCIntake?.read()||[])]){if(j.type==='parttime'&&!j.logisticsMatch&&!window.isLogisticsTitle(j.title))continue;const k=(j.type==='parttime'||j.linkType==='post')&&j.url?j.url:(j.title+'|'+(j.company||'')+'|'+(j.location||'')).toLowerCase().replace(/\s+/g,' ');const unique=j.linkType==='post'?k:(j.type==='parttime'?'pt:':'')+k;if(seen.has(unique))continue;seen.add(unique);out.push(j)}S.jobs=out}
 
 function money(j){
  const type=typeOf(j), master=type==='master', intern=type==='intern';
@@ -166,7 +226,7 @@ function filtered(){const q=norm(S.q);
     if(S.source&&j.source!==S.source)return false;if(S.quality&&(S.quality==='list'?!isList(j):(!safeUrl(j.url)||isList(j))))return false;if(S.stage&&mine!==S.stage)return false;if(S.hcm&&!/ho chi minh|hcm|sai gon|tp\. ?hcm/.test(norm(j.location)))return false;if(q&&!q.split(/\s+/).every(w=>norm([j.title,j.company,j.location,j.shift,j.note,j.source].join(' ')).includes(w)))return false;return true});
   if(S.sort==='match'){const score=j=>(typeOf(j)==='intern'?40:0)+(/ho chi minh|hcm|sai gon/.test(norm(j.location))?35:0)+(areasOf(j).includes('other')?0:15)+(isNew(j)?10:0);r.sort((a,b)=>score(b)-score(a)||String(b.added||'').localeCompare(String(a.added||'')))}
   else if(S.sort==='added')r.sort((a,b)=>String(b.added||'').localeCompare(String(a.added||'')));
-  else if(S.type==='parttime'&&S.sort==='near')r.sort((a,b)=>priority(b)-priority(a)||(daysLeft(a)??Infinity)-(daysLeft(b)??Infinity));
+  else if(S.sort==='near')r.sort((a,b)=>priority(b)-priority(a)||(daysLeft(a)??Infinity)-(daysLeft(b)??Infinity));
   else r.sort((a,b)=>{const x=daysLeft(a),y=daysLeft(b);if(x===null&&y===null)return String(b.added||'').localeCompare(String(a.added||''));if(x===null)return 1;if(y===null)return-1;return x-y});
   return r}
 function renderStats(){const st=S.jobs.map(state);$('sOpen').textContent=st.filter(s=>s!=='exp').length;$('sUrg').textContent=st.filter(s=>s==='urg').length;$('sNew').textContent=S.jobs.filter(isNew).length;$('sMine').textContent=S.jobs.filter(j=>S.track[j.id]&&S.track[j.id]!=='skip').length;renderPipeline()}
@@ -176,9 +236,9 @@ function ptUrl(loc){return 'https://www.google.com/search?q='+encodeURIComponent
 $('ptAdd').onclick=()=>{$('postType').value='parttime';$('postType').dispatchEvent(new Event('change'))};
 function renderTabs(){
  const pt=S.type==='parttime';
- $('sort').querySelector('[value=near]').hidden=!pt;
+ $('sort').querySelector('[value=near]').hidden=!pt&&S.type!=='all';
  $('sort').querySelector('[value=match]').hidden=pt;
- if(!pt&&S.sort==='near')$('sort').value=S.sort='deadline';
+ if(!pt&&S.type!=='all'&&S.sort==='near')S.sort='deadline';$('sort').value=S.sort;
  $('ptPanel').hidden=S.type!=='parttime';$('tabs').innerHTML=TYPES.map(t=>{const n=S.jobs.filter(j=>(t.k==='all'||typeOf(j)===t.k)&&state(j)!=='exp').length;return `<button class="tab" role="tab" data-t="${t.k}" aria-selected="${S.type===t.k}">${esc(t.n)}<b>${n}</b></button>`}).join('');$('areas').style.display=S.type==='master'?'none':''}
 function renderAreas(){$('areas').innerHTML=[{k:'',n:'Mọi mảng'},...AREAS].map(a=>`<button class="chip" data-a="${a.k}" aria-pressed="${S.area===a.k}">${esc(a.n)}</button>`).join('')}
 function renderTl(){const N=45,t0=today();let h=`<div class="today" style="left:0"></div>`;for(let i=0;i<=N;i+=7){const d=new Date(+t0+i*DAY);h+=`<div class="tick${i%14?' o':''}" style="left:${i/N*100}%">${i?fmt(d):'Hôm nay'}</div>`}
@@ -222,7 +282,7 @@ $('q').addEventListener('input',e=>{S.q=e.target.value;S.page=1;renderList()});
 $('loc').addEventListener('change',e=>{S.loc=e.target.value;S.page=1;renderList()});
 $('st').addEventListener('change',e=>{S.st=e.target.value;S.stage='';S.page=1;renderStats();renderList()});
 $('sort').addEventListener('change',e=>{S.sort=e.target.value;S.page=1;renderList()});
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;$('fbOnly').checked=false;S.type=b.dataset.t;S.page=1;ptMode='all';if(S.type==='parttime'){S.area='';$('sort').value=S.sort='near'}if(S.type==='master')S.area='';renderTabs();renderAreas();renderList();renderLinks()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;$('fbOnly').checked=false;S.type=b.dataset.t;S.page=1;ptMode='all';if(S.type==='parttime'){S.area='';$('sort').value=S.sort='near'}if(S.type==='all')S.sort='near';if(S.type==='master')S.area='';renderTabs();renderAreas();renderList();renderLinks()});
 $('areas').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;S.area=b.dataset.a;S.page=1;renderAreas();renderList();renderLinks()});
 $('tl').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;resetFilters();S.st='all';$('st').value='all';S.q='';$('q').value='';S.area='';S.type='all';S.loc='';$('loc').value='';renderTabs();renderAreas();S.page=Math.max(1,Math.floor(filtered().findIndex(j=>j.id===b.dataset.go)/15)+1);renderList();const c=document.getElementById('j-'+b.dataset.go);if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.focus({preventScroll:true})}});
 $('list').addEventListener('change',e=>{const s=e.target.closest('[data-tr]');if(!s)return;if(s.value)S.track[s.dataset.tr]=s.value;else delete S.track[s.dataset.tr];saveTrack();renderStats();s.closest('article').querySelector('.save').setAttribute('aria-pressed',String(!!s.value&&s.value!=='skip'));if(S.stage||S.st==='mine')renderList()});
@@ -232,7 +292,7 @@ function renderSources(){const a=[...new Set(S.jobs.map(j=>j.source).filter(Bool
 function renderPipeline(){$('pipeline').innerHTML=STATUS.filter(([k])=>k&&k!=='skip').map(([k,l])=>`<button class="stage ${S.stage===k?'active':''}" data-stage="${k}"><strong>${Object.values(S.track).filter(v=>v===k).length}</strong><span>${l}</span></button>`).join('')}
 $('hasMoney').onchange=()=>{S.page=1;renderList()};
 function resetFilters(){for(const k of ['ptLocal','ptExp','ptDegree'])$(k).checked=false;$('fbOnly').checked=false;ptMode='all';$('hasMoney').checked=false;Object.assign(S,{type:'all',q:'',area:'',loc:'',st:'open',sort:'deadline',source:'',quality:'',stage:'',hcm:false,page:1});for(const k of ['q','loc','st','sort','source','quality'])$(k).value=S[k];$('hcm').classList.remove('active');renderAreas();render()}
-$('reset').onclick=resetFilters;$('refresh').onclick=()=>load();
+$('reset').onclick=()=>{const type=S.type;resetFilters();S.type=type;if(['parttime','all'].includes(type))S.sort='near';render()};$('refresh').onclick=()=>load();
 $('source').onchange=e=>{S.source=e.target.value;S.page=1;renderList()};$('quality').onchange=e=>{S.quality=e.target.value;S.page=1;renderList()};$('hcm').onclick=()=>{S.hcm=!S.hcm;$('hcm').classList.toggle('active',S.hcm);S.page=1;renderList()};
 $('pipeline').onclick=e=>{const b=e.target.closest('[data-stage]');if(!b)return;const k=b.dataset.stage;resetFilters();S.stage=k;S.st='all';$('st').value='all';renderStats();renderList();$('opportunities').scrollIntoView({behavior:'smooth'})};
 $('pager').onclick=e=>{if(e.target.id==='prev')S.page--;else if(e.target.id==='next')S.page++;else return;renderList();$('opportunities').scrollIntoView({behavior:'smooth'})};
