@@ -68,11 +68,11 @@
     }
   ],
   "automatic": [],
-  "attempted": "2026-12-21T15:44+07:00",
+  "attempted": "2026-12-22T01:50+07:00",
   "sources": [
     {
       "board": "Expeditors",
-      "at": "2026-12-21T15:44+07:00",
+      "at": "2026-12-22T01:50+07:00",
       "status": "ok",
       "count": 0,
       "received": 14,
@@ -83,18 +83,18 @@
     },
     {
       "board": "BoschGroup",
-      "at": "2026-12-21T15:44+07:00",
+      "at": "2026-12-22T01:50+07:00",
       "status": "ok",
       "count": 0,
-      "received": 197,
+      "received": 196,
       "excluded": {
-        "industry": 194,
+        "industry": 193,
         "schedule": 3
       }
     },
     {
       "board": "HMGroup",
-      "at": "2026-12-21T15:44+07:00",
+      "at": "2026-12-22T01:50+07:00",
       "status": "ok",
       "count": 0,
       "received": 20,
@@ -104,18 +104,18 @@
     },
     {
       "board": "AccorHotel",
-      "at": "2026-12-21T15:44+07:00",
+      "at": "2026-12-22T01:50+07:00",
       "status": "ok",
       "count": 0,
-      "received": 131,
+      "received": 130,
       "excluded": {
-        "industry": 130,
+        "industry": 129,
         "schedule": 1
       }
     },
     {
       "board": "Lever · Ninja Van",
-      "at": "2026-12-21T15:44+07:00",
+      "at": "2026-12-22T01:50+07:00",
       "status": "ok",
       "count": 0,
       "received": 121,
@@ -126,30 +126,30 @@
     },
     {
       "board": "Lever · Lalamove",
-      "at": "2026-12-21T15:44+07:00",
+      "at": "2026-12-22T01:50+07:00",
       "status": "ok",
       "count": 0,
-      "received": 136,
+      "received": 137,
       "excluded": {
-        "industry": 135,
+        "industry": 136,
         "region": 1
       }
     },
     {
       "board": "Greenhouse · Flexport",
-      "at": "2026-12-21T15:44+07:00",
+      "at": "2026-12-22T01:50+07:00",
       "status": "ok",
       "count": 0,
-      "received": 223,
+      "received": 226,
       "excluded": {
-        "industry": 205,
+        "industry": 208,
         "schedule": 1,
         "region": 17
       }
     },
     {
       "board": "Greenhouse · Peak Design",
-      "at": "2026-12-21T15:44+07:00",
+      "at": "2026-12-22T01:50+07:00",
       "status": "ok",
       "count": 0,
       "received": 4,
@@ -160,13 +160,13 @@
     },
     {
       "board": "We Work Remotely",
-      "at": "2026-12-21T15:44+07:00",
+      "at": "2026-12-22T01:50+07:00",
       "status": "ok",
       "count": 0,
       "received": 100,
       "excluded": {
-        "industry": 53,
-        "region": 47
+        "industry": 48,
+        "region": 52
       }
     }
   ],
