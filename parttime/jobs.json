@@ -68,33 +68,33 @@
     }
   ],
   "automatic": [],
-  "attempted": "2026-12-25T15:53+07:00",
+  "attempted": "2026-12-25T23:27+07:00",
   "sources": [
     {
       "board": "Expeditors",
-      "at": "2026-12-25T15:53+07:00",
+      "at": "2026-12-25T23:27+07:00",
       "status": "ok",
       "count": 0,
-      "received": 14,
+      "received": 15,
       "excluded": {
-        "industry": 8,
-        "schedule": 6
+        "schedule": 6,
+        "industry": 9
       }
     },
     {
       "board": "BoschGroup",
-      "at": "2026-12-25T15:53+07:00",
+      "at": "2026-12-25T23:27+07:00",
       "status": "ok",
       "count": 0,
-      "received": 180,
+      "received": 179,
       "excluded": {
-        "industry": 176,
+        "industry": 175,
         "schedule": 4
       }
     },
     {
       "board": "HMGroup",
-      "at": "2026-12-25T15:53+07:00",
+      "at": "2026-12-25T23:27+07:00",
       "status": "ok",
       "count": 0,
       "received": 21,
@@ -104,18 +104,18 @@
     },
     {
       "board": "AccorHotel",
-      "at": "2026-12-25T15:53+07:00",
+      "at": "2026-12-25T23:27+07:00",
       "status": "ok",
       "count": 0,
-      "received": 131,
+      "received": 129,
       "excluded": {
-        "industry": 130,
+        "industry": 128,
         "schedule": 1
       }
     },
     {
       "board": "Lever · Ninja Van",
-      "at": "2026-12-25T15:53+07:00",
+      "at": "2026-12-25T23:27+07:00",
       "status": "ok",
       "count": 0,
       "received": 121,
@@ -126,7 +126,7 @@
     },
     {
       "board": "Lever · Lalamove",
-      "at": "2026-12-25T15:53+07:00",
+      "at": "2026-12-25T23:27+07:00",
       "status": "ok",
       "count": 0,
       "received": 142,
@@ -137,7 +137,7 @@
     },
     {
       "board": "Greenhouse · Flexport",
-      "at": "2026-12-25T15:53+07:00",
+      "at": "2026-12-25T23:27+07:00",
       "status": "ok",
       "count": 0,
       "received": 231,
@@ -149,7 +149,7 @@
     },
     {
       "board": "Greenhouse · Peak Design",
-      "at": "2026-12-25T15:53+07:00",
+      "at": "2026-12-25T23:27+07:00",
       "status": "ok",
       "count": 0,
       "received": 4,
@@ -160,7 +160,7 @@
     },
     {
       "board": "We Work Remotely",
-      "at": "2026-12-25T15:53+07:00",
+      "at": "2026-12-25T23:27+07:00",
       "status": "ok",
       "count": 0,
       "received": 100,
