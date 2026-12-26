@@ -68,11 +68,11 @@
     }
   ],
   "automatic": [],
-  "attempted": "2026-12-26T04:30+07:00",
+  "attempted": "2026-12-26T08:37+07:00",
   "sources": [
     {
       "board": "Expeditors",
-      "at": "2026-12-26T04:30+07:00",
+      "at": "2026-12-26T08:37+07:00",
       "status": "ok",
       "count": 0,
       "received": 15,
@@ -83,7 +83,7 @@
     },
     {
       "board": "BoschGroup",
-      "at": "2026-12-26T04:30+07:00",
+      "at": "2026-12-26T08:37+07:00",
       "status": "ok",
       "count": 0,
       "received": 179,
@@ -94,7 +94,7 @@
     },
     {
       "board": "HMGroup",
-      "at": "2026-12-26T04:30+07:00",
+      "at": "2026-12-26T08:37+07:00",
       "status": "ok",
       "count": 0,
       "received": 21,
@@ -104,7 +104,7 @@
     },
     {
       "board": "AccorHotel",
-      "at": "2026-12-26T04:30+07:00",
+      "at": "2026-12-26T08:37+07:00",
       "status": "ok",
       "count": 0,
       "received": 129,
@@ -115,7 +115,7 @@
     },
     {
       "board": "Lever · Ninja Van",
-      "at": "2026-12-26T04:30+07:00",
+      "at": "2026-12-26T08:37+07:00",
       "status": "ok",
       "count": 0,
       "received": 121,
@@ -126,7 +126,7 @@
     },
     {
       "board": "Lever · Lalamove",
-      "at": "2026-12-26T04:30+07:00",
+      "at": "2026-12-26T08:37+07:00",
       "status": "ok",
       "count": 0,
       "received": 142,
@@ -137,7 +137,7 @@
     },
     {
       "board": "Greenhouse · Flexport",
-      "at": "2026-12-26T04:30+07:00",
+      "at": "2026-12-26T08:37+07:00",
       "status": "ok",
       "count": 0,
       "received": 231,
@@ -149,7 +149,7 @@
     },
     {
       "board": "Greenhouse · Peak Design",
-      "at": "2026-12-26T04:30+07:00",
+      "at": "2026-12-26T08:37+07:00",
       "status": "ok",
       "count": 0,
       "received": 4,
@@ -160,7 +160,7 @@
     },
     {
       "board": "We Work Remotely",
-      "at": "2026-12-26T04:30+07:00",
+      "at": "2026-12-26T08:37+07:00",
       "status": "ok",
       "count": 0,
       "received": 100,
