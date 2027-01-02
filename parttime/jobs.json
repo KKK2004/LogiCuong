@@ -68,11 +68,11 @@
     }
   ],
   "automatic": [],
-  "attempted": "2027-01-02T03:26+07:00",
+  "attempted": "2027-01-02T08:32+07:00",
   "sources": [
     {
       "board": "Expeditors",
-      "at": "2027-01-02T03:26+07:00",
+      "at": "2027-01-02T08:32+07:00",
       "status": "ok",
       "count": 0,
       "received": 14,
@@ -83,7 +83,7 @@
     },
     {
       "board": "BoschGroup",
-      "at": "2027-01-02T03:26+07:00",
+      "at": "2027-01-02T08:32+07:00",
       "status": "ok",
       "count": 0,
       "received": 181,
@@ -94,7 +94,7 @@
     },
     {
       "board": "HMGroup",
-      "at": "2027-01-02T03:26+07:00",
+      "at": "2027-01-02T08:32+07:00",
       "status": "ok",
       "count": 0,
       "received": 22,
@@ -104,7 +104,7 @@
     },
     {
       "board": "AccorHotel",
-      "at": "2027-01-02T03:26+07:00",
+      "at": "2027-01-02T08:32+07:00",
       "status": "ok",
       "count": 0,
       "received": 135,
@@ -115,7 +115,7 @@
     },
     {
       "board": "Lever · Ninja Van",
-      "at": "2027-01-02T03:26+07:00",
+      "at": "2027-01-02T08:32+07:00",
       "status": "ok",
       "count": 0,
       "received": 121,
@@ -126,7 +126,7 @@
     },
     {
       "board": "Lever · Lalamove",
-      "at": "2027-01-02T03:26+07:00",
+      "at": "2027-01-02T08:32+07:00",
       "status": "ok",
       "count": 0,
       "received": 149,
@@ -137,7 +137,7 @@
     },
     {
       "board": "Greenhouse · Flexport",
-      "at": "2027-01-02T03:26+07:00",
+      "at": "2027-01-02T08:32+07:00",
       "status": "ok",
       "count": 0,
       "received": 236,
@@ -149,7 +149,7 @@
     },
     {
       "board": "Greenhouse · Peak Design",
-      "at": "2027-01-02T03:26+07:00",
+      "at": "2027-01-02T08:32+07:00",
       "status": "ok",
       "count": 0,
       "received": 5,
@@ -160,13 +160,13 @@
     },
     {
       "board": "We Work Remotely",
-      "at": "2027-01-02T03:26+07:00",
+      "at": "2027-01-02T08:32+07:00",
       "status": "ok",
       "count": 0,
       "received": 100,
       "excluded": {
-        "industry": 53,
-        "region": 47
+        "industry": 54,
+        "region": 46
       }
     }
   ],
